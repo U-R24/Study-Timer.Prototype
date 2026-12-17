@@ -1,46 +1,161 @@
 /* ==========================================================================
-   Study Timer — Production Web App (Duolingo Style + Neuro-Focus Lab)
+   Study Timer — Duolingo Style + Hamu Mascot + Dark Mode + Quiz Runner
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'study_timer_duo_v2';
+  const STORAGE_KEY = 'study_timer_hamu_v3';
   const RING_RADIUS = 102;
   const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
   const SOUNDS = ['Classic', 'Soft Chime', 'Digital Bell', 'Silent'];
 
-  const COACH_TIPS = [
-    'Otak bekerja optimal dalam blok 25 menit sebelum butuh istirahat singkat!',
-    'Istirahat 5 menit membantu sinapsis pulih agar konsentrasi tetap tajam.',
-    'Jauhkan ponsel sejenak! Korteks prefrontal butuh fokus tunggal tanpa distraksi.',
-    'Setiap sesi selesai memberimu +25 XP untuk naik level!',
-    'Konsistensi kecil setiap hari jauh lebih kuat daripada belajar SKS semalam.'
+  const HAMU_TIPS = [
+    'Cicit! Aku Hamu! Ayo fokus 25 menit biar XP kamu makin tinggi!',
+    'Istirahat 5 menit bikin otakmu segar lagi sebelum lanjut belajar.',
+    'Jauhkan distraksi sebentar ya—Hamu ikut nemenin kamu belajar!',
+    'Selesai 1 sesi = +25 XP! Ayo kejar level berikutnya!',
+    'Habis fokus, coba kerjain Latihan Soal ICT, Research, atau IPA kelas 9!'
   ];
 
-  const ANALYSIS_QUESTIONS = [
-    '1. Apakah penggunaan timer meningkatkan jumlah tugas yang diselesaikan?',
-    '2. Apakah tingkat ketepatan jawaban meningkat?',
-    '3. Apakah peserta merasa lebih mudah berkonsentrasi?',
-    '4. Bagaimana timer membantu mengatur waktu belajar dan istirahat?',
-    '5. Apakah timer selalu efektif bagi setiap orang?'
-  ];
+  const QUIZ_BANK = {
+    ict: {
+      label: 'UNIT 1 • ICT',
+      tagClass: 'tag-blue',
+      questions: [
+        {
+          q: 'Rumus spreadsheet yang tepat untuk menampilkan "Meningkat" jika nilai sel D2 lebih dari 0, "Tetap" jika 0, dan "Menurun" jika kurang dari 0 adalah...',
+          options: [
+            '=SUM(D2>0,"Meningkat","Menurun")',
+            '=IF(D2>0,"Meningkat",IF(D2=0,"Tetap","Menurun"))',
+            '=COUNTIF(D2,"Meningkat")',
+            '=AVERAGE(D2,0)'
+          ],
+          answer: 1,
+          exp: 'Fungsi IF bertingkat memeriksa kondisi D2>0 terlebih dahulu, lalu D2=0, dan sisanya "Menurun".'
+        },
+        {
+          q: 'Dalam pemrograman dan pemecahan masalah, urutan langkah logis dan sistematis untuk menyelesaikan tugas disebut...',
+          options: ['Browser', 'Algoritma', 'Hardware', 'Domain'],
+          answer: 1,
+          exp: 'Algoritma adalah langkah-langkah logis yang terstruktur untuk menyelesaikan suatu masalah.'
+        },
+        {
+          q: 'Protokol web yang mengenkripsi pertukaran data antara browser dan server agar lebih aman adalah...',
+          options: ['HTTP', 'FTP', 'HTTPS', 'SMTP'],
+          answer: 2,
+          exp: 'HTTPS (Hypertext Transfer Protocol Secure) menambahkan enkripsi SSL/TLS.'
+        },
+        {
+          q: 'Upaya penipuan digital dengan menyamar sebagai pihak tepercaya untuk mencuri kata sandi disebut...',
+          options: ['Phishing', 'Debugging', 'Rendering', 'Caching'],
+          answer: 0,
+          exp: 'Phishing memancing korban agar memberikan data sensitif lewat tautan atau pesan palsu.'
+        },
+        {
+          q: 'Bagian kode web yang berfungsi mengatur tampilan warna, ukuran huruf, dan tata letak (layout) adalah...',
+          options: ['SQL', 'CSS', 'JSON', 'DNS'],
+          answer: 1,
+          exp: 'CSS (Cascading Style Sheets) mengatur gaya visual halaman web, sedangkan HTML mengatur strukturnya.'
+        }
+      ]
+    },
+    research: {
+      label: 'UNIT 2 • STUDENT RESEARCH',
+      tagClass: 'tag-purple',
+      questions: [
+        {
+          q: 'Dalam penelitian "Pengaruh Penggunaan Timer Belajar terhadap Fokus Siswa", yang menjadi variabel bebas adalah...',
+          options: [
+            'Skor fokus siswa',
+            'Penggunaan timer belajar',
+            'Jumlah soal ujian',
+            'Nama responden'
+          ],
+          answer: 1,
+          exp: 'Variabel bebas adalah faktor yang sengaja diberikan/diubah untuk melihat pengaruhnya.'
+        },
+        {
+          q: 'Dugaan sementara yang dirumuskan peneliti sebelum melakukan pengujian data disebut...',
+          options: ['Hipotesis', 'Daftar Pustaka', 'Abstrak', 'Lampiran'],
+          answer: 0,
+          exp: 'Hipotesis adalah jawaban sementara yang akan diuji kebenarannya melalui eksperimen.'
+        },
+        {
+          q: 'Mengapa peneliti perlu mencatat skor sebelum dan sesudah perlakuan pada responden yang sama?',
+          options: [
+            'Agar tabel terlihat penuh',
+            'Untuk mengukur perubahan (selisih) secara objektif',
+            'Supaya tidak perlu membuat grafik',
+            'Agar semua nilai menjadi 5'
+          ],
+          answer: 1,
+          exp: 'Data sebelum-sesudah memungkinkan kita menghitung selisih perubahan skor secara terukur.'
+        },
+        {
+          q: 'Grafik yang paling tepat untuk membandingkan skor fokus sebelum dan sesudah pada 5 responden adalah...',
+          options: ['Column Chart (Grafik Batang)', 'Diagram Venn', 'Peta Konsep', 'Flowchart'],
+          answer: 0,
+          exp: 'Column Chart memudahkan perbandingan nilai antar kategori/responden secara berdampingan.'
+        },
+        {
+          q: 'Langkah terakhir setelah mengumpulkan data dan menganalisis grafik dalam penelitian siswa adalah...',
+          options: [
+            'Menghapus data lama',
+            'Menarik kesimpulan berdasarkan bukti data',
+            'Mengganti nama responden',
+            'Mengubah rumus agar selalu meningkat'
+          ],
+          answer: 1,
+          exp: 'Kesimpulan harus disusun secara jujur sesuai hasil pengamatan dan analisis data.'
+        }
+      ]
+    },
+    ipa: {
+      label: 'UNIT 3 • IPA KELAS 9',
+      tagClass: 'tag-green',
+      questions: [
+        {
+          q: 'Bagian otak yang berperan utama dalam mengatur perhatian, fokus, dan pengambilan keputusan saat belajar adalah...',
+          options: ['Korteks Prefrontal', 'Sumsum Tulang Belakang', 'Medula Oblongata', 'Saraf Sensorik Kaki'],
+          answer: 0,
+          exp: 'Korteks prefrontal di bagian depan otak berfungsi sebagai pusat kendali fokus dan fungsi eksekutif.'
+        },
+        {
+          q: 'Unit terkecil penyusun sistem saraf yang berfungsi menghantarkan impuls listrik adalah...',
+          options: ['Nefron', 'Neuron', 'Alveolus', 'Trombosit'],
+          answer: 1,
+          exp: 'Neuron (sel saraf) menghantarkan impuls dari reseptor ke sistem saraf pusat dan efektor.'
+        },
+        {
+          q: 'Pada pewarisan sifat (Hukum Mendel), persilangan antara individu bergenotipe Aa dengan Aa akan menghasilkan rasio genotipe...',
+          options: ['1 : 1', '3 : 1', '1 : 2 : 1', '2 : 1'],
+          answer: 2,
+          exp: 'Persilangan monohibrid heterozigot (Aa × Aa) menghasilkan AA : Aa : aa = 1 : 2 : 1.'
+        },
+        {
+          q: 'Berdasarkan Hukum Ohm, jika hambatan R = 10 Ω dan arus listrik I = 2 A, maka besar tegangan listrik (V) adalah...',
+          options: ['5 Volt', '12 Volt', '20 Volt', '0,2 Volt'],
+          answer: 2,
+          exp: 'Rumus Hukum Ohm: V = I × R = 2 A × 10 Ω = 20 Volt.'
+        },
+        {
+          q: 'Contoh penerapan bioteknologi konvensional dalam kehidupan sehari-hari adalah pembuatan...',
+          options: ['Tempe menggunakan Rhizopus oryzae', 'Tanaman transgenik anti hama', 'Kloning domba Dolly', 'Insulin rekombinan'],
+          answer: 0,
+          exp: 'Tempe memanfaatkan fermentasi jamur Rhizopus oryzae secara tradisional (bioteknologi konvensional).'
+        }
+      ]
+    }
+  };
 
   const ACHIEVEMENTS = [
     { id: 'first_step', icon: '🌱', title: 'Langkah Pertama', desc: 'Selesaikan 1 sesi fokus.', target: 1, metric: (s) => s.totalSessions },
     { id: 'focus_rookie', icon: '📚', title: 'Fokus Pemula', desc: 'Selesaikan 5 sesi belajar.', target: 5, metric: (s) => s.totalSessions },
     { id: 'pomodoro_warrior', icon: '⏱️', title: 'Pejuang Pomodoro', desc: 'Kumpulkan 120 menit belajar.', target: 120, metric: (s) => s.totalMinutes },
     { id: 'streak_3', icon: '🔥', title: 'Streak 3 Hari', desc: 'Belajar 3 hari berturut-turut.', target: 3, metric: (s) => s.streak },
-    { id: 'concentration_master', icon: '🦉', title: 'Master Konsentrasi', desc: 'Selesaikan 15 sesi belajar.', target: 15, metric: (s) => s.totalSessions },
+    { id: 'concentration_master', icon: '🐹', title: 'Sahabat Hamu', desc: 'Selesaikan 15 sesi belajar.', target: 15, metric: (s) => s.totalSessions },
     { id: 'true_scholar', icon: '🏆', title: 'Kutu Buku Sejati', desc: 'Kumpulkan 300 menit belajar.', target: 300, metric: (s) => s.totalMinutes }
-  ];
-
-  const SAMPLE_RESPONDENTS = [
-    { name: 'Andi', before: 2, after: 4 },
-    { name: 'Budi', before: 3, after: 5 },
-    { name: 'Citra', before: 2, after: 4 },
-    { name: 'Dewi', before: 3, after: 3 },
-    { name: 'Eko', before: 2, after: 5 }
   ];
 
   const defaultState = {
@@ -50,21 +165,13 @@
       autoSwitch: true,
       notifications: true,
       sound: 'Classic',
-      theme: 'purple'
+      theme: 'purple',
+      darkMode: false
     },
     xp: 0,
     sessions: [],
     unlockedIds: [],
-    checks: { del1: true },
-    respondents: [
-      { name: 'Responden 1', before: 2, after: 4 },
-      { name: 'Responden 2', before: 3, after: 5 },
-      { name: 'Responden 3', before: 2, after: 4 },
-      { name: 'Responden 4', before: 3, after: 4 },
-      { name: 'Responden 5', before: 2, after: 5 }
-    ],
-    conclusion: '',
-    qaAnswers: ['', '', '', '', '']
+    bestQuizScores: { ict: null, research: null, ipa: null }
   };
 
   let state = loadState();
@@ -78,6 +185,15 @@
   let toastTimeout = null;
   let tipIndex = 0;
 
+  // Quiz runtime state
+  let activeQuizKey = null;
+  let quizIndex = 0;
+  let quizSelected = null;
+  let quizChecked = false;
+  let quizCorrectCount = 0;
+  let quizHearts = 3;
+  let quizXpEarned = 0;
+
   const $ = (id) => document.getElementById(id);
   const ringProgress = $('ringProgress');
   const ringKnobGroup = $('ringKnobGroup');
@@ -87,7 +203,7 @@
   ringProgress.style.strokeDasharray = `${RING_CIRCUMFERENCE} ${RING_CIRCUMFERENCE}`;
 
   /* ------------------------------------------------------------------------
-     Storage
+     Storage & Theme / Dark Mode
      ------------------------------------------------------------------------ */
   function loadState() {
     try {
@@ -98,7 +214,7 @@
         ...structuredClone(defaultState),
         ...parsed,
         settings: { ...defaultState.settings, ...(parsed.settings || {}) },
-        checks: { ...defaultState.checks, ...(parsed.checks || {}) }
+        bestQuizScores: { ...defaultState.bestQuizScores, ...(parsed.bestQuizScores || {}) }
       };
     } catch {
       return structuredClone(defaultState);
@@ -109,9 +225,21 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-      // Ignore quota errors
+      // Ignore
     }
   }
+
+  function applyAppearance() {
+    document.body.setAttribute('data-theme', state.settings.theme);
+    document.body.classList.toggle('dark-mode', Boolean(state.settings.darkMode));
+    $('darkModeBtn').textContent = state.settings.darkMode ? '☀️' : '🌙';
+  }
+
+  $('darkModeBtn').addEventListener('click', () => {
+    state.settings.darkMode = !state.settings.darkMode;
+    saveState();
+    applyAppearance();
+  });
 
   /* ------------------------------------------------------------------------
      Navigation
@@ -122,7 +250,7 @@
       document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === target));
       document.querySelectorAll('.nav-item').forEach((n) => n.classList.toggle('active', n === btn));
       if (target === 'screenProgress') renderProgress();
-      if (target === 'screenLab') renderLab();
+      if (target === 'screenQuiz') renderQuizScores();
     });
   });
 
@@ -142,18 +270,16 @@
   }
 
   function updateHeaderStats() {
-    const streak = computeStreak();
-    const level = Math.floor(state.xp / 100) + 1;
-    $('topStreakCount').textContent = String(streak);
+    $('topStreakCount').textContent = String(computeStreak());
     $('topXpCount').textContent = `${state.xp} XP`;
-    $('userLevel').textContent = String(level);
+    $('userLevel').textContent = String(Math.floor(state.xp / 100) + 1);
   }
 
   function updateTimerUI() {
     $('timerDisplay').textContent = formatTime(remainingSeconds);
     document.title = isRunning
       ? `${formatTime(remainingSeconds)} (${mode === 'study' ? 'Fokus' : 'Istirahat'}) — Study Timer`
-      : 'Study Timer — Fokus Belajar Ala Duolingo';
+      : 'Study Timer — Belajar Bareng Hamu';
 
     const progress = totalSeconds > 0 ? remainingSeconds / totalSeconds : 0;
     ringProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
@@ -163,7 +289,7 @@
     $('modeStudyBtn').classList.toggle('active', isStudy);
     $('modeBreakBtn').classList.toggle('active', !isStudy);
     $('timerModeLabel').textContent = isStudy ? 'STUDY' : 'BREAK';
-    $('xpRewardTag').textContent = isStudy ? '+25 XP saat selesai' : 'Waktu pemulihan otak';
+    $('xpRewardTag').textContent = isStudy ? '+25 XP saat selesai' : 'Waktu istirahat otak';
 
     startPauseLabel.textContent = isRunning ? 'JEDA' : 'MULAI';
     startPauseBtn.classList.toggle('paused-mode', isRunning);
@@ -179,8 +305,8 @@
     isRunning = true;
     endTimestamp = Date.now() + remainingSeconds * 1000;
     tickInterval = setInterval(tick, 250);
-    tipIndex = (tipIndex + 1) % COACH_TIPS.length;
-    $('mascotMessage').textContent = COACH_TIPS[tipIndex];
+    tipIndex = (tipIndex + 1) % HAMU_TIPS.length;
+    $('mascotMessage').textContent = HAMU_TIPS[tipIndex];
     updateTimerUI();
   }
 
@@ -231,11 +357,11 @@
       checkAchievements();
       saveState();
       notifyUser('Sesi Belajar Selesai! +25 XP 🎉', `Waktunya istirahat ${state.settings.breakMinutes} menit.`);
-      $('mascotMessage').textContent = 'Keren! Kamu dapat +25 XP. Sekarang biarkan otakmu beristirahat sejenak!';
+      $('mascotMessage').textContent = 'Cicit! Hebat banget! +25 XP buat kamu. Sekarang istirahat dulu ya!';
       switchMode('break', state.settings.autoSwitch);
     } else {
-      notifyUser('Istirahat Selesai! 💪', `Siap lanjut fokus ${state.settings.studyMinutes} menit?`);
-      $('mascotMessage').textContent = 'Otak sudah segar kembali! Ayo mulai sesi fokus berikutnya.';
+      notifyUser('Istirahat Selesai! 🐹', `Siap lanjut fokus ${state.settings.studyMinutes} menit bareng Hamu?`);
+      $('mascotMessage').textContent = 'Energi penuh lagi! Yuk mulai sesi fokus berikutnya!';
       switchMode('study', state.settings.autoSwitch);
     }
   }
@@ -254,7 +380,7 @@
   $('modeBreakBtn').addEventListener('click', () => mode !== 'break' && switchMode('break', false));
 
   /* ------------------------------------------------------------------------
-     Notifications & Duolingo-style Sound
+     Notifications & Web Audio
      ------------------------------------------------------------------------ */
   function showToast(icon, text) {
     $('toastIcon').textContent = icon;
@@ -262,7 +388,7 @@
     const banner = $('toastBanner');
     banner.classList.add('show');
     clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => banner.classList.remove('show'), 3600);
+    toastTimeout = setTimeout(() => banner.classList.remove('show'), 3500);
   }
 
   function notifyUser(title, body) {
@@ -298,15 +424,18 @@
       };
 
       if (soundName === 'Classic') {
-        tone(523.25, 0, 0.16);
-        tone(659.25, 0.14, 0.16);
-        tone(783.99, 0.28, 0.32);
+        tone(523.25, 0, 0.15);
+        tone(659.25, 0.13, 0.15);
+        tone(783.99, 0.26, 0.3);
       } else if (soundName === 'Soft Chime') {
-        tone(587.33, 0, 0.25, 'sine');
-        tone(880, 0.2, 0.4, 'sine');
+        tone(587.33, 0, 0.22, 'sine');
+        tone(880, 0.18, 0.35, 'sine');
       } else if (soundName === 'Digital Bell') {
         tone(987.77, 0, 0.14, 'square', 0.07);
         tone(1318.51, 0.18, 0.25, 'square', 0.07);
+      } else if (soundName === 'Wrong') {
+        tone(220, 0, 0.18, 'sawtooth', 0.07);
+        tone(180, 0.15, 0.22, 'sawtooth', 0.07);
       }
     } catch {
       // Ignore
@@ -314,16 +443,152 @@
   }
 
   /* ------------------------------------------------------------------------
-     Settings Modal
+     Latihan Soal (Duolingo-Style Quiz Runner)
      ------------------------------------------------------------------------ */
-  function applyTheme(theme) {
-    document.body.setAttribute('data-theme', theme);
+  function renderQuizScores() {
+    ['ict', 'research', 'ipa'].forEach((k) => {
+      const best = state.bestQuizScores[k];
+      $(`score-${k}`).textContent = best !== null ? `Skor terbaik: ${best}/5` : 'Skor terbaik: -';
+    });
   }
 
+  document.querySelectorAll('[data-start-quiz]').forEach((btn) => {
+    btn.addEventListener('click', () => startQuiz(btn.dataset.startQuiz));
+  });
+
+  function startQuiz(key) {
+    activeQuizKey = key;
+    quizIndex = 0;
+    quizSelected = null;
+    quizChecked = false;
+    quizCorrectCount = 0;
+    quizHearts = 3;
+    quizXpEarned = 0;
+
+    $('quizHomeView').classList.add('hidden');
+    $('quizSummaryView').classList.add('hidden');
+    $('quizRunnerView').classList.remove('hidden');
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const unit = QUIZ_BANK[activeQuizKey];
+    const item = unit.questions[quizIndex];
+
+    $('quizProgressFill').style.width = `${Math.round((quizIndex / unit.questions.length) * 100)}%`;
+    $('quizHearts').textContent = '❤️'.repeat(Math.max(0, quizHearts)) + '🖤'.repeat(Math.max(0, 3 - quizHearts));
+
+    const tag = $('quizSubjectTag');
+    tag.textContent = `${unit.label} • SOAL ${quizIndex + 1}/${unit.questions.length}`;
+    tag.className = `card-tag ${unit.tagClass}`;
+    $('quizQuestionText').textContent = item.q;
+
+    const optsEl = $('quizOptions');
+    optsEl.innerHTML = '';
+    quizSelected = null;
+    quizChecked = false;
+
+    item.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="opt-key">${idx + 1}</span><span>${optText}</span>`;
+      btn.addEventListener('click', () => {
+        if (quizChecked) return;
+        quizSelected = idx;
+        optsEl.querySelectorAll('.quiz-option').forEach((b, i) => b.classList.toggle('selected', i === idx));
+        $('quizActionBtn').disabled = false;
+      });
+      optsEl.appendChild(btn);
+    });
+
+    $('quizFeedback').classList.add('hidden');
+    const actionBtn = $('quizActionBtn');
+    actionBtn.textContent = 'PERIKSA';
+    actionBtn.className = 'btn-3d btn-green btn-full';
+    actionBtn.disabled = true;
+  }
+
+  $('quizActionBtn').addEventListener('click', () => {
+    const unit = QUIZ_BANK[activeQuizKey];
+    const item = unit.questions[quizIndex];
+
+    if (!quizChecked) {
+      quizChecked = true;
+      const isCorrect = quizSelected === item.answer;
+      const opts = $('quizOptions').querySelectorAll('.quiz-option');
+      opts[item.answer].classList.add('correct');
+      if (!isCorrect && quizSelected !== null) {
+        opts[quizSelected].classList.add('wrong');
+      }
+
+      const fb = $('quizFeedback');
+      fb.classList.remove('hidden', 'is-correct', 'is-wrong');
+      if (isCorrect) {
+        quizCorrectCount += 1;
+        quizXpEarned += 10;
+        state.xp += 10;
+        saveState();
+        updateHeaderStats();
+        playSound('Classic');
+        fb.classList.add('is-correct');
+        $('feedbackTitle').textContent = '🎉 Benar sekali! (+10 XP)';
+      } else {
+        quizHearts = Math.max(0, quizHearts - 1);
+        $('quizHearts').textContent = '❤️'.repeat(quizHearts) + '🖤'.repeat(3 - quizHearts);
+        playSound('Wrong');
+        fb.classList.add('is-wrong');
+        $('feedbackTitle').textContent = '😅 Kurang tepat!';
+        $('quizActionBtn').className = 'btn-3d btn-red btn-full';
+      }
+      $('feedbackExp').textContent = item.exp;
+      $('quizActionBtn').textContent =
+        quizIndex + 1 >= unit.questions.length || quizHearts === 0 ? 'LIHAT HASIL' : 'LANJUT';
+    } else {
+      quizIndex += 1;
+      if (quizIndex >= unit.questions.length || quizHearts === 0) {
+        finishQuiz();
+      } else {
+        renderQuizQuestion();
+      }
+    }
+  });
+
+  function finishQuiz() {
+    const prevBest = state.bestQuizScores[activeQuizKey] ?? 0;
+    if (quizCorrectCount > prevBest) {
+      state.bestQuizScores[activeQuizKey] = quizCorrectCount;
+      saveState();
+    }
+    $('quizRunnerView').classList.add('hidden');
+    $('quizSummaryView').classList.remove('hidden');
+    $('summaryTitle').textContent = quizHearts === 0 ? 'Nyawa Habis! Coba Lagi Yuk' : 'Latihan Selesai!';
+    $('summarySub').textContent =
+      quizCorrectCount >= 4 ? 'Hamu kagum! Pemahamanmu luar biasa!' : 'Bagus! Terus berlatih biar makin jago!';
+    $('sumCorrect').textContent = `${quizCorrectCount}/5`;
+    $('sumXp').textContent = `+${quizXpEarned} XP`;
+  }
+
+  $('exitQuizBtn').addEventListener('click', () => {
+    $('quizRunnerView').classList.add('hidden');
+    $('quizHomeView').classList.remove('hidden');
+    renderQuizScores();
+  });
+
+  $('backToQuizHomeBtn').addEventListener('click', () => {
+    $('quizSummaryView').classList.add('hidden');
+    $('quizHomeView').classList.remove('hidden');
+    renderQuizScores();
+  });
+
+  /* ------------------------------------------------------------------------
+     Settings Modal
+     ------------------------------------------------------------------------ */
   $('openSettingsBtn').addEventListener('click', () => {
     $('inputStudyMin').value = String(state.settings.studyMinutes);
     $('inputBreakMin').value = String(state.settings.breakMinutes);
     $('autoSwitchToggle').checked = state.settings.autoSwitch;
+    $('darkModeToggle').checked = state.settings.darkMode;
     $('notifToggle').checked = state.settings.notifications;
     $('settingSoundVal').textContent = `${state.settings.sound} ›`;
     document.querySelectorAll('.theme-swatch').forEach((b) => {
@@ -333,7 +598,7 @@
   });
 
   $('closeSettingsBtn').addEventListener('click', () => {
-    applyTheme(state.settings.theme);
+    applyAppearance();
     $('settingsModal').classList.add('hidden');
   });
 
@@ -348,19 +613,17 @@
     btn.addEventListener('click', () => {
       document.querySelectorAll('.theme-swatch').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      applyTheme(btn.dataset.themeChoice);
+      document.body.setAttribute('data-theme', btn.dataset.themeChoice);
     });
   });
 
   $('saveSettingsBtn').addEventListener('click', () => {
-    const studyMin = Math.min(120, Math.max(1, parseInt($('inputStudyMin').value, 10) || 25));
-    const breakMin = Math.min(60, Math.max(1, parseInt($('inputBreakMin').value, 10) || 5));
-    const activeSwatch = document.querySelector('.theme-swatch.active');
-
-    state.settings.studyMinutes = studyMin;
-    state.settings.breakMinutes = breakMin;
+    state.settings.studyMinutes = Math.min(120, Math.max(1, parseInt($('inputStudyMin').value, 10) || 25));
+    state.settings.breakMinutes = Math.min(60, Math.max(1, parseInt($('inputBreakMin').value, 10) || 5));
     state.settings.autoSwitch = $('autoSwitchToggle').checked;
+    state.settings.darkMode = $('darkModeToggle').checked;
     state.settings.notifications = $('notifToggle').checked;
+    const activeSwatch = document.querySelector('.theme-swatch.active');
     if (activeSwatch) state.settings.theme = activeSwatch.dataset.themeChoice;
 
     if (state.settings.notifications && 'Notification' in window && Notification.permission === 'default') {
@@ -368,7 +631,7 @@
     }
 
     saveState();
-    applyTheme(state.settings.theme);
+    applyAppearance();
     if (!isRunning) resetTimer();
     else updateTimerUI();
     $('settingsModal').classList.add('hidden');
@@ -376,173 +639,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     Tab 2: Sains & Proyek Checklists
-     ------------------------------------------------------------------------ */
-  document.querySelectorAll('[data-check]').forEach((cb) => {
-    const key = cb.dataset.check;
-    cb.checked = Boolean(state.checks[key]);
-    cb.addEventListener('change', () => {
-      state.checks[key] = cb.checked;
-      saveState();
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     Tab 3: Lab Uji Fokus (Bagian B & C)
-     ------------------------------------------------------------------------ */
-  function getKeterangan(delta) {
-    if (delta > 0) return { text: 'Meningkat', cls: 'status-up' };
-    if (delta === 0) return { text: 'Tetap', cls: 'status-same' };
-    return { text: 'Menurun', cls: 'status-down' };
-  }
-
-  function renderLab() {
-    const tbody = $('labTableBody');
-    tbody.innerHTML = '';
-
-    let increasedCount = 0;
-    let totalBefore = 0;
-    let totalAfter = 0;
-
-    state.respondents.forEach((r, idx) => {
-      const before = Math.min(5, Math.max(1, Number(r.before) || 1));
-      const after = Math.min(5, Math.max(1, Number(r.after) || 1));
-      const delta = after - before; // Rumus =C2-B2
-      const ket = getKeterangan(delta); // Rumus =IF(D2>0,"Meningkat",IF(D2=0,"Tetap","Menurun"))
-
-      if (delta > 0) increasedCount += 1;
-      totalBefore += before;
-      totalAfter += after;
-
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${idx + 1}</td>
-        <td><input class="lab-input-name" type="text" value="${escapeHtml(r.name)}" data-idx="${idx}" data-field="name" /></td>
-        <td><input class="lab-input-score" type="number" min="1" max="5" value="${before}" data-idx="${idx}" data-field="before" /></td>
-        <td><input class="lab-input-score" type="number" min="1" max="5" value="${after}" data-idx="${idx}" data-field="after" /></td>
-        <td><span class="delta-badge">${delta > 0 ? `+${delta}` : delta}</span></td>
-        <td><span class="status-pill ${ket.cls}">${ket.text}</span></td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    tbody.querySelectorAll('input').forEach((inp) => {
-      inp.addEventListener('change', () => {
-        const idx = Number(inp.dataset.idx);
-        const field = inp.dataset.field;
-        if (field === 'name') {
-          state.respondents[idx].name = inp.value.trim() || `Responden ${idx + 1}`;
-        } else {
-          state.respondents[idx][field] = Math.min(5, Math.max(1, parseInt(inp.value, 10) || 1));
-        }
-        saveState();
-        renderLab();
-      });
-    });
-
-    // Render Grouped Column Chart
-    const chartEl = $('labColumnChart');
-    chartEl.innerHTML = '';
-    state.respondents.forEach((r) => {
-      const bPct = Math.round((r.before / 5) * 100);
-      const aPct = Math.round((r.after / 5) * 100);
-      const group = document.createElement('div');
-      group.className = 'col-group';
-      group.innerHTML = `
-        <div class="col-bars">
-          <div class="col-bar before" style="height:${bPct}%"><span>${r.before}</span></div>
-          <div class="col-bar after" style="height:${aPct}%"><span>${r.after}</span></div>
-        </div>
-        <div class="col-name" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</div>
-      `;
-      chartEl.appendChild(group);
-    });
-
-    // Auto Summary
-    const avgB = (totalBefore / 5).toFixed(1);
-    const avgA = (totalAfter / 5).toFixed(1);
-    $('labAutoSummary').textContent =
-      `Dari 5 responden, ${increasedCount} responden mengalami peningkatan fokus. Rata-rata skor naik dari ${avgB} menjadi ${avgA} (skala 1–5).`;
-
-    // Conclusion
-    const conclusionEl = $('labConclusion');
-    conclusionEl.value = state.conclusion || '';
-    conclusionEl.oninput = () => {
-      state.conclusion = conclusionEl.value;
-      saveState();
-    };
-
-    // Analysis Questions (Part C)
-    const qaEl = $('qaList');
-    qaEl.innerHTML = '';
-    ANALYSIS_QUESTIONS.forEach((q, idx) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'qa-item';
-      wrap.innerHTML = `
-        <label>${q}</label>
-        <textarea class="duo-textarea" rows="2" placeholder="Tulis jawaban analisismu..." data-q="${idx}">${escapeHtml(state.qaAnswers[idx] || '')}</textarea>
-      `;
-      qaEl.appendChild(wrap);
-    });
-
-    qaEl.querySelectorAll('textarea').forEach((ta) => {
-      ta.addEventListener('input', () => {
-        state.qaAnswers[Number(ta.dataset.q)] = ta.value;
-        saveState();
-      });
-    });
-  }
-
-  $('fillSampleLabBtn').addEventListener('click', () => {
-    state.respondents = structuredClone(SAMPLE_RESPONDENTS);
-    if (!state.conclusion) {
-      state.conclusion =
-        'Penggunaan Study Timer (25 menit fokus, 5 menit istirahat) membantu mayoritas responden meningkatkan konsentrasi dan mengurangi kelelahan belajar.';
-    }
-    saveState();
-    renderLab();
-    showToast('🔬', 'Data contoh 5 responden dimuat!');
-  });
-
-  $('exportCsvBtn').addEventListener('click', () => {
-    const rows = [
-      ['Nama Responden', 'Skor Fokus Sebelum (1-5)', 'Skor Fokus Sesudah (1-5)', 'Perubahan Skor', 'Keterangan']
-    ];
-    state.respondents.forEach((r, idx) => {
-      const rowNum = idx + 2;
-      rows.push([
-        `"${r.name.replace(/"/g, '""')}"`,
-        r.before,
-        r.after,
-        `=C${rowNum}-B${rowNum}`,
-        `"=IF(D${rowNum}>0,""Meningkat"",IF(D${rowNum}=0,""Tetap"",""Menurun""))"`
-      ]);
-    });
-    const csv = rows.map((r) => r.join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Data_Uji_Fokus_Study_Timer.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('📥', 'File CSV (dengan rumus Excel) berhasil diunduh!');
-  });
-
-  $('printReportBtn').addEventListener('click', () => {
-    window.print();
-  });
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  /* ------------------------------------------------------------------------
-     Tab 4: Progress & Achievements
+     Progress & Achievements
      ------------------------------------------------------------------------ */
   function computeStreak() {
     const dateSet = new Set(state.sessions.map((s) => s.date));
@@ -657,7 +754,7 @@
       { date: getTodayISO(0), minutes: 25 },
       { date: getTodayISO(0), minutes: 10 }
     ];
-    state.xp = 150;
+    state.xp = Math.max(state.xp, 150);
     checkAchievements();
     saveState();
     renderProgress();
@@ -676,7 +773,7 @@
   });
 
   // Boot
-  applyTheme(state.settings.theme);
+  applyAppearance();
   updateTimerUI();
-  renderLab();
+  renderQuizScores();
 })();

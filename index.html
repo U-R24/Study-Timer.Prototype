@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Study Timer — Fokus Belajar Ala Duolingo</title>
+  <title>Study Timer — Belajar Bareng Hamu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -11,10 +11,10 @@
 </head>
 <body data-theme="purple">
   <div class="app-wrapper">
-    <!-- Top Gamified Header (Duolingo Style) -->
+    <!-- Duolingo-Style Top Bar -->
     <header class="duo-topbar">
       <div class="brand-badge">
-        <span class="brand-owl" aria-hidden="true">🦉</span>
+        <span class="brand-mascot" aria-hidden="true">🐹</span>
         <span class="brand-name">Study Timer</span>
       </div>
 
@@ -23,10 +23,13 @@
           <span>🔥</span>
           <span id="topStreakCount">0</span>
         </div>
-        <div class="duo-pill xp-pill" title="Total Focus XP">
+        <div class="duo-pill xp-pill" title="Total XP">
           <span>⚡</span>
           <span id="topXpCount">0 XP</span>
         </div>
+        <button class="icon-btn-3d" id="darkModeBtn" type="button" aria-label="Mode Gelap" title="Ganti Mode Gelap / Terang">
+          🌙
+        </button>
         <button class="icon-btn-3d" id="openSettingsBtn" type="button" aria-label="Pengaturan" title="Pengaturan">
           ⚙️
         </button>
@@ -39,11 +42,10 @@
       <span class="toast-text" id="toastText">Sesi belajar selesai!</span>
     </div>
 
-    <!-- Main Content Area -->
+    <!-- Main Content -->
     <main class="main-stage">
-      <!-- TAB 1: TIMER (LANGSUNG SIAP PAKAI) -->
+      <!-- TAB 1: TIMER -->
       <section class="screen active" id="screenTimer" aria-label="Timer Belajar">
-        <!-- Mode Selector (Study / Break) -->
         <div class="mode-switcher" role="tablist" aria-label="Mode Timer">
           <button class="mode-pill active" id="modeStudyBtn" role="tab" aria-selected="true" type="button">
             🎓 Fokus Belajar
@@ -53,12 +55,12 @@
           </button>
         </div>
 
-        <!-- Mascot Coach Bubble -->
+        <!-- Hamu Mascot Coach -->
         <div class="mascot-card">
-          <div class="mascot-avatar" id="mascotAvatar" aria-hidden="true">🦉</div>
+          <div class="mascot-avatar" aria-hidden="true">🐹</div>
           <div class="mascot-bubble">
-            <div class="mascot-name">Coach Lingo • Level <span id="userLevel">1</span></div>
-            <p id="mascotMessage">Siap fokus? Otak bekerja optimal dalam blok 25 menit sebelum perlu istirahat!</p>
+            <div class="mascot-name">Hamu • Level <span id="userLevel">1</span></div>
+            <p id="mascotMessage">Hai! Aku Hamu. Ayo fokus 25 menit bareng aku biar XP kamu makin tinggi!</p>
           </div>
         </div>
 
@@ -86,186 +88,148 @@
           </div>
         </div>
 
-        <!-- Session Meta -->
         <div class="session-meta">
           Sesi hari ini: <strong id="todaySessionsCount">0</strong> • Auto-switch: <strong id="autoSwitchState">ON</strong>
         </div>
 
-        <!-- Duolingo 3D Tactile Controls -->
+        <!-- Duolingo 3D Controls -->
         <div class="timer-controls">
           <button class="btn-3d btn-gray btn-round" id="resetBtn" type="button" aria-label="Reset Timer" title="Reset">
             ↺
           </button>
 
-          <button class="btn-3d btn-green btn-start" id="startPauseBtn" type="button" aria-label="Start Timer">
+          <button class="btn-3d btn-green btn-start" id="startPauseBtn" type="button" aria-label="Mulai Timer">
             <span id="startPauseLabel">MULAI</span>
           </button>
 
-          <button class="btn-3d btn-gray btn-round" id="skipBtn" type="button" aria-label="Ganti Sesi" title="Lewati ke Sesi Berikutnya">
+          <button class="btn-3d btn-gray btn-round" id="skipBtn" type="button" aria-label="Ganti Sesi" title="Ganti Sesi">
             ⏭
           </button>
         </div>
       </section>
 
-      <!-- TAB 2: SAINS & PROYEK (TUJUAN A & HASIL SISWA D) -->
-      <section class="screen" id="screenScience" aria-label="Sains Saraf dan Tujuan Proyek">
-        <div class="section-header">
-          <h2>🧠 Sains Fokus &amp; Proyek</h2>
-          <p>Hubungan sistem saraf, konsentrasi, dan target proyek</p>
-        </div>
-
-        <!-- Hubungan Sistem Saraf -->
-        <article class="duo-card highlight-blue">
-          <div class="card-tag tag-blue">SISTEM SARAF &amp; KONSENTRASI</div>
-          <h3>Bagaimana Otak Mengatur Perhatian?</h3>
-          <ul class="science-list">
-            <li>
-              <strong>Korteks Prefrontal:</strong> Pusat kendali perhatian (*executive function*) yang bertugas menyaring distraksi saat belajar.
-            </li>
-            <li>
-              <strong>Dopamin &amp; Noradrenalin:</strong> Neurotransmiter yang menjaga kewaspadaan. Sesi singkat 25 menit menjaga kadarnya stabil tanpa kelelahan.
-            </li>
-            <li>
-              <strong>Pentingnya Istirahat 5 Menit:</strong> Memberi waktu sinapsis memulihkan energi (*neural recovery*) sehingga daya ingat dan ketepatan jawaban tetap tinggi.
-            </li>
-          </ul>
-        </article>
-
-        <!-- A. Tujuan Proyek -->
-        <article class="duo-card">
-          <div class="card-tag tag-purple">A. TUJUAN PROYEK</div>
-          <h3>Kompetensi yang Dicapai</h3>
-          <div class="checklist-group" id="objectivesList">
-            <label class="check-row">
-              <input type="checkbox" data-check="obj1" />
-              <span>Memahami hubungan sistem saraf dengan perhatian dan konsentrasi.</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-check="obj2" />
-              <span>Menjelaskan pentingnya pengaturan waktu belajar dan istirahat.</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-check="obj3" />
-              <span>Membuat timer belajar sederhana yang fungsional.</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-check="obj4" />
-              <span>Menguji pengaruh penggunaan timer terhadap fokus siswa.</span>
-            </label>
+      <!-- TAB 2: LATIHAN SOAL (DUOLINGO LEARNING PATH) -->
+      <section class="screen" id="screenQuiz" aria-label="Latihan Soal">
+        <!-- View A: Daftar Materi -->
+        <div id="quizHomeView">
+          <div class="section-header">
+            <h2>📝 Latihan Soal</h2>
+            <p>Pilih materi dan kumpulkan XP bersama Hamu!</p>
           </div>
-        </article>
 
-        <!-- D. Hasil Siswa -->
-        <article class="duo-card">
-          <div class="card-tag tag-gold">D. CHECKLIST HASIL SISWA</div>
-          <h3>Tagihan Produk &amp; Presentasi</h3>
-          <div class="checklist-group" id="deliverablesList">
-            <label class="check-row">
-              <input type="checkbox" data-check="del1" checked />
-              <span>1. Prototipe / produk rekayasa (Study Timer siap pakai).</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-check="del2" />
-              <span>2. Laporan pengujian produk.</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-check="del3" />
-              <span>3. Tabel data hasil pengujian (5 responden).</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-check="del4" />
-              <span>4. Media presentasi (PPT atau poster).</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" data-check="del5" />
-              <span>5. Presentasi dan demonstrasi produk.</span>
-            </label>
-          </div>
-        </article>
-      </section>
-
-      <!-- TAB 3: UJI FOKUS (DATA B, GRAFIK, & ANALISIS C) -->
-      <section class="screen" id="screenLab" aria-label="Pengujian Fokus dan Analisis">
-        <div class="section-header">
-          <h2>🔬 Lab Uji Fokus (5 Responden)</h2>
-          <p>Isi data responden, lihat rumus otomatis, grafik &amp; analisis</p>
-        </div>
-
-        <!-- B. Tabel Data 5 Responden -->
-        <article class="duo-card">
-          <div class="card-header-row">
-            <div>
-              <div class="card-tag tag-purple">B. DATA HASIL PENGUJIAN</div>
-              <h3>Tabel 5 Responden (Skor 1–5)</h3>
-            </div>
-            <div class="lab-btn-group">
-              <button class="btn-3d btn-mini btn-blue" id="fillSampleLabBtn" type="button">Isi Contoh</button>
-              <button class="btn-3d btn-mini btn-green" id="exportCsvBtn" type="button">Export CSV</button>
+          <div class="mascot-card compact">
+            <div class="mascot-avatar" aria-hidden="true">🐹</div>
+            <div class="mascot-bubble">
+              <div class="mascot-name">Misi Harian Hamu</div>
+              <p>Jawab soal dengan teliti! Setiap jawaban benar memberimu <strong>+10 XP</strong>.</p>
             </div>
           </div>
 
-          <div class="formula-info">
-            Rumus Perubahan: <code>=C2-B2</code> • Keterangan: <code>=IF(D2&gt;0,"Meningkat",IF(D2=0,"Tetap","Menurun"))</code>
+          <div class="course-list">
+            <article class="duo-card course-card">
+              <div class="course-top">
+                <div class="course-icon bg-blue">💻</div>
+                <div class="course-info">
+                  <div class="card-tag tag-blue">UNIT 1 • ICT</div>
+                  <h3>Teknologi Informasi &amp; Komunikasi</h3>
+                  <p>Algoritma, jaringan internet, keamanan digital, dan logika spreadsheet.</p>
+                </div>
+              </div>
+              <div class="course-footer">
+                <span class="course-score" id="score-ict">Skor terbaik: -</span>
+                <button class="btn-3d btn-blue btn-mini" data-start-quiz="ict" type="button">MULAI</button>
+              </div>
+            </article>
+
+            <article class="duo-card course-card">
+              <div class="course-top">
+                <div class="course-icon bg-purple">🔍</div>
+                <div class="course-info">
+                  <div class="card-tag tag-purple">UNIT 2 • STUDENT RESEARCH</div>
+                  <h3>Metodologi Penelitian Siswa</h3>
+                  <p>Rumusan masalah, variabel penelitian, hipotesis, dan analisis data.</p>
+                </div>
+              </div>
+              <div class="course-footer">
+                <span class="course-score" id="score-research">Skor terbaik: -</span>
+                <button class="btn-3d btn-purple btn-mini" data-start-quiz="research" type="button">MULAI</button>
+              </div>
+            </article>
+
+            <article class="duo-card course-card">
+              <div class="course-top">
+                <div class="course-icon bg-green">🧬</div>
+                <div class="course-info">
+                  <div class="card-tag tag-green">UNIT 3 • IPA KELAS 9</div>
+                  <h3>Ilmu Pengetahuan Alam Kelas 9</h3>
+                  <p>Sistem saraf &amp; koordinasi, pewarisan sifat, listrik, dan bioteknologi.</p>
+                </div>
+              </div>
+              <div class="course-footer">
+                <span class="course-score" id="score-ipa">Skor terbaik: -</span>
+                <button class="btn-3d btn-green btn-mini" data-start-quiz="ipa" type="button">MULAI</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- View B: Active Duolingo Quiz Runner -->
+        <div id="quizRunnerView" class="hidden">
+          <div class="quiz-top-bar">
+            <button class="close-x" id="exitQuizBtn" type="button" aria-label="Keluar Latihan">✕</button>
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quizProgressFill" style="width: 0%"></div>
+            </div>
+            <div class="quiz-hearts" id="quizHearts">❤️❤️❤️</div>
           </div>
 
-          <div class="table-scroll">
-            <table class="lab-table" id="labTable">
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>Nama Responden (A)</th>
-                  <th>Sebelum (B)</th>
-                  <th>Sesudah (C)</th>
-                  <th>Perubahan (D)</th>
-                  <th>Keterangan (E)</th>
-                </tr>
-              </thead>
-              <tbody id="labTableBody">
-                <!-- Diisi oleh app.js -->
-              </tbody>
-            </table>
+          <div class="quiz-question-box">
+            <div class="card-tag tag-purple" id="quizSubjectTag">ICT</div>
+            <h3 class="quiz-question-text" id="quizQuestionText">Pertanyaan...</h3>
           </div>
-        </article>
 
-        <!-- B.5 Column Chart Perbandingan Sebelum vs Sesudah -->
-        <article class="duo-card">
-          <div class="card-tag tag-blue">GRAFIK BATANG (COLUMN CHART)</div>
-          <h3>Perbandingan Skor Fokus Sebelum vs Sesudah</h3>
-          <div class="chart-legend">
-            <span><i class="legend-dot before"></i> Sebelum Timer</span>
-            <span><i class="legend-dot after"></i> Sesudah Timer</span>
+          <div class="quiz-options" id="quizOptions">
+            <!-- Diisi dinamis oleh app.js -->
           </div>
-          <div class="column-chart" id="labColumnChart">
-            <!-- Diisi oleh app.js -->
-          </div>
-        </article>
 
-        <!-- B.6 Kesimpulan Pengamatan -->
-        <article class="duo-card">
-          <div class="card-tag tag-green">KESIMPULAN PENGAMATAN</div>
-          <h3>Kesimpulan Hasil Uji</h3>
-          <p class="auto-summary" id="labAutoSummary">Ringkasan otomatis akan muncul di sini.</p>
-          <textarea class="duo-textarea" id="labConclusion" rows="3" placeholder="Tulis kesimpulan pengamatanmu berdasarkan tabel dan grafik di atas..."></textarea>
-        </article>
-
-        <!-- C. Pertanyaan Analisis -->
-        <article class="duo-card">
-          <div class="card-tag tag-gold">C. PERTANYAAN ANALISIS</div>
-          <h3>Jawab Pertanyaan Evaluasi</h3>
-          <div class="qa-list" id="qaList">
-            <!-- Diisi oleh app.js -->
+          <!-- Duolingo Bottom Check / Feedback Bar -->
+          <div class="quiz-footer" id="quizFooter">
+            <div class="quiz-feedback hidden" id="quizFeedback">
+              <div class="feedback-title" id="feedbackTitle">Benar!</div>
+              <p class="feedback-exp" id="feedbackExp"></p>
+            </div>
+            <button class="btn-3d btn-green btn-full" id="quizActionBtn" type="button" disabled>
+              PERIKSA
+            </button>
           </div>
-          <button class="btn-3d btn-purple btn-full" id="printReportBtn" type="button">
-            🖨️ Cetak / Simpan Laporan PDF
-          </button>
-        </article>
+        </div>
+
+        <!-- View C: Quiz Summary -->
+        <div id="quizSummaryView" class="hidden">
+          <div class="duo-card summary-card">
+            <div class="summary-hamu" aria-hidden="true">🐹🎉</div>
+            <h2 id="summaryTitle">Latihan Selesai!</h2>
+            <p id="summarySub">Hamu bangga sama fokusmu hari ini!</p>
+            <div class="summary-stats">
+              <div class="sum-box">
+                <span class="sum-val" id="sumCorrect">0/5</span>
+                <span class="sum-lbl">Benar</span>
+              </div>
+              <div class="sum-box">
+                <span class="sum-val" id="sumXp">+0 XP</span>
+                <span class="sum-lbl">XP Didapat</span>
+              </div>
+            </div>
+            <button class="btn-3d btn-green btn-full" id="backToQuizHomeBtn" type="button">LANJUTKAN</button>
+          </div>
+        </div>
       </section>
 
-      <!-- TAB 4: PROGRESS (STATISTIK & ACHIEVEMENT) -->
-      <section class="screen" id="screenProgress" aria-label="Statistik dan Pencapaian">
+      <!-- TAB 3: PROGRESS & ACHIEVEMENTS -->
+      <section class="screen" id="screenProgress" aria-label="Progres dan Pencapaian">
         <div class="section-header">
           <h2>🏆 Progres &amp; Pencapaian</h2>
-          <p>Pantau konsistensi belajar harian dan koleksi badge</p>
+          <p>Pantau konsistensi belajarmu bersama Hamu</p>
         </div>
 
         <div class="timeframe-tabs" role="tablist">
@@ -315,19 +279,15 @@
       </section>
     </main>
 
-    <!-- Bottom Navigation (4 Tabs Ala Duolingo) -->
+    <!-- Bottom Navigation (3 Tab Ala Duolingo) -->
     <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Utama">
       <button class="nav-item active" data-target="screenTimer" type="button">
         <span class="nav-ico">⏱️</span>
         <span>Timer</span>
       </button>
-      <button class="nav-item" data-target="screenScience" type="button">
-        <span class="nav-ico">🧠</span>
-        <span>Sains</span>
-      </button>
-      <button class="nav-item" data-target="screenLab" type="button">
-        <span class="nav-ico">🔬</span>
-        <span>Uji Fokus</span>
+      <button class="nav-item" data-target="screenQuiz" type="button">
+        <span class="nav-ico">📝</span>
+        <span>Latihan</span>
       </button>
       <button class="nav-item" data-target="screenProgress" type="button">
         <span class="nav-ico">🏆</span>
@@ -338,9 +298,9 @@
 
   <!-- MODAL: SETTINGS -->
   <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal-card modal-scroll">
+    <div class="modal-card">
       <div class="modal-header">
-        <h3 id="settingsTitle">⚙️ Pengaturan Timer</h3>
+        <h3 id="settingsTitle">⚙️ Pengaturan</h3>
         <button class="close-x" id="closeSettingsBtn" type="button" aria-label="Tutup">✕</button>
       </div>
 
@@ -356,6 +316,10 @@
         <label class="setting-row">
           <span>🔄 Auto-Switch Belajar &amp; Istirahat</span>
           <input type="checkbox" id="autoSwitchToggle" checked />
+        </label>
+        <label class="setting-row">
+          <span>🌙 Mode Gelap</span>
+          <input type="checkbox" id="darkModeToggle" />
         </label>
         <label class="setting-row">
           <span>🔔 Notifikasi Browser</span>
@@ -378,7 +342,7 @@
         </div>
       </div>
 
-      <button class="btn-3d btn-green btn-full" id="saveSettingsBtn" type="button">Simpan Pengaturan</button>
+      <button class="btn-3d btn-green btn-full" id="saveSettingsBtn" type="button">SIMPAN PENGATURAN</button>
     </div>
   </div>
 

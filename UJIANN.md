@@ -1,41 +1,39 @@
-# UJIANN — Dokumentasi Prototype Produk: Study Timer
+# Study Timer — Aplikasi Fokus Belajar Ala Duolingo
 
-## 1. Ringkasan Produk
-| Komponen | Keterangan |
-| :--- | :--- |
-| **Nama Produk** | Study Timer |
-| **Jenis** | Aplikasi Mobile (Web Mobile-First Prototype) |
-| **Target Pengguna** | Pelajar dan mahasiswa |
-| **Metode** | Pomodoro Timer |
-| **Durasi Awal** | 25 menit belajar, 5 menit istirahat |
-| **Warna Utama** | Ungu pastel (`#6D5BD0` / `#EDE9FE`) |
-| **Tujuan** | Membantu mengatur waktu dan meningkatkan konsentrasi belajar |
+Produk jadi berbasis web (*mobile-first*, siap pakai langsung di browser maupun ponsel) yang menggabungkan metode **Pomodoro Timer (25 menit belajar / 5 menit istirahat)**, gamifikasi ala **Duolingo** (tombol 3D, Coach Lingo, XP, Level, Streak, Badge), serta **Lab Uji Fokus & Laporan Proyek** lengkap.
 
 ---
 
-## 2. Konsep Fitur Utama yang Diimplementasikan
-1. **Focus Timer**: Menghitung mundur waktu belajar secara presisi dengan cincin progres melingkar (*circular progress ring*), tombol **Start / Pause**, **Reset**, dan **Skip**.
-2. **Break Timer**: Mode istirahat dengan pergantian otomatis (*auto-switch*) setelah sesi belajar selesai.
-3. **Custom Duration**: Pengaturan durasi belajar (1–120 menit) dan istirahat (1–60 menit) melalui halaman **Settings**, lengkap dengan pilihan cepat (*preset*).
-4. **Notifications & Sound**: Notifikasi dalam aplikasi (*toast banner*), *Browser Notification API*, serta 4 pilihan suara timer berbasis Web Audio API (`Classic`, `Soft Chime`, `Digital Bell`, `Silent`).
-5. **Study Statistics (`Your Progress`)**: Mencatat riwayat sesi ke `localStorage`, menampilkan **Focus Streak**, **Total Study Time**, **Completed Sessions**, dan grafik batang **Study Activity** (Senin–Minggu) dengan filter `This Week`, `This Month`, dan `All Time`.
-6. **Achievement**: 6 *badge* pencapaian untuk menjaga konsistensi belajar yang terbuka otomatis saat target tercapai.
-7. **Theme Switcher**: 5 pilihan warna pastel (Ungu, Biru, Mint, Pink, Peach).
+## A. Tujuan Proyek
+Siswa mampu:
+- Memahami hubungan sistem saraf (korteks prefrontal, dopamin, noradrenalin, dan *neural recovery*) dengan perhatian dan konsentrasi.
+- Menjelaskan pentingnya pengaturan waktu belajar dan istirahat.
+- Membuat timer belajar yang fungsional dan siap digunakan.
+- Menguji pengaruh penggunaan timer terhadap fokus siswa.
 
 ---
 
-## 3. Struktur File
-- `index.html` — Struktur layar Splash, Timer, Settings, Stats, Achievement, dan modal interaktif.
-- `styles.css` — Desain antarmuka mobile ungu pastel yang responsif.
-- `app.js` — Logika timer presisi, pergantian otomatis Study/Break, Web Audio API, statistik, dan pencapaian.
-- `UJIANN.md` — Dokumentasi produk untuk keperluan presentasi ujian.
+## B. Data yang Dikumpulkan (Tersedia di Tab **🔬 Uji Fokus**)
+Aplikasi menyediakan tabel interaktif untuk **5 responden** dengan perhitungan otomatis dan fitur **Export CSV** yang menyertakan rumus Excel:
+- **Perubahan Skor**: `=C2-B2`
+- **Keterangan Otomatis**: `=IF(D2>0,"Meningkat",IF(D2=0,"Tetap","Menurun"))`
+- **Grafik Batang (Column Chart)**: Perbandingan visual skor fokus sebelum vs sesudah menggunakan timer.
+- **Kesimpulan Pengamatan**: Ringkasan otomatis dan kolom kesimpulan yang dapat diedit serta dicetak menjadi PDF.
 
 ---
 
-## 4. Cara Menjalankan untuk Presentasi Ujian
-1. Buka file `index.html` langsung di browser (Chrome/Edge/Firefox) atau jalankan server lokal:
-   ```powershell
-   npx serve .
-   ```
-2. Klik **Mulai Belajar** pada layar Splash untuk masuk ke halaman utama **Timer**.
-3. Gunakan halaman **Stats → Muat Data Contoh** jika ingin langsung mendemonstrasikan tampilan grafik dan *badge* pencapaian saat ujian.
+## C. Pertanyaan Analisis (Tersedia di Tab **🔬 Uji Fokus**)
+1. Apakah penggunaan timer meningkatkan jumlah tugas yang diselesaikan?
+2. Apakah tingkat ketepatan jawaban meningkat?
+3. Apakah peserta merasa lebih mudah berkonsentrasi?
+4. Bagaimana timer membantu mengatur waktu belajar dan istirahat?
+5. Apakah timer selalu efektif bagi setiap orang?
+
+---
+
+## D. Hasil Siswa (Checklist di Tab **🧠 Sains**)
+1. 1 produk rekayasa siap pakai (**Study Timer**).
+2. 1 laporan pengujian produk (dapat dicetak langsung lewat tombol **Cetak / Simpan Laporan PDF**).
+3. 1 tabel data hasil pengujian 5 responden (dapat diunduh lewat **Export CSV**).
+4. 1 media presentasi (PPT atau poster).
+5. 1 presentasi dan demonstrasi produk.

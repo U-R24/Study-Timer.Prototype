@@ -3,418 +3,383 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Study Timer — Pomodoro Focus App</title>
+  <title>Study Timer — Fokus Belajar Ala Duolingo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-theme="purple">
-  <div class="app-stage">
-    <!-- Mobile Device Frame -->
-    <main class="phone-shell" aria-label="Study Timer Mobile Prototype">
-      <!-- Simulated Mobile Status Bar -->
-      <header class="status-bar" aria-hidden="true">
-        <span class="status-time" id="statusClock">9:41</span>
-        <div class="status-icons">
-          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor">
-            <rect x="0" y="7" width="2.5" height="4" rx="0.8"/>
-            <rect x="4" y="5" width="2.5" height="6" rx="0.8"/>
-            <rect x="8" y="3" width="2.5" height="8" rx="0.8"/>
-            <rect x="12" y="0" width="2.5" height="11" rx="0.8"/>
-          </svg>
-          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <path d="M1.5 3.8C4.8 0.8 10.2 0.8 13.5 3.8"/>
-            <path d="M4 6.5C6 4.7 9 4.7 11 6.5"/>
-            <circle cx="7.5" cy="9.2" r="1.1" fill="currentColor" stroke="none"/>
-          </svg>
-          <div class="battery-icon">
-            <div class="battery-fill"></div>
-          </div>
-        </div>
-      </header>
-
-      <!-- Notification Toast Banner -->
-      <div class="toast-banner" id="toastBanner" role="status" aria-live="polite">
-        <span class="toast-icon" id="toastIcon">🔔</span>
-        <span class="toast-text" id="toastText">Sesi belajar selesai!</span>
+  <div class="app-wrapper">
+    <!-- Top Gamified Header (Duolingo Style) -->
+    <header class="duo-topbar">
+      <div class="brand-badge">
+        <span class="brand-owl" aria-hidden="true">🦉</span>
+        <span class="brand-name">Study Timer</span>
       </div>
 
-      <!-- SCREEN 1: SPLASH SCREEN -->
-      <section class="screen screen-splash active" id="screenSplash" aria-label="Splash Screen">
-        <div class="wave-bg wave-top"></div>
-        <div class="wave-bg wave-bottom"></div>
-
-        <div class="splash-content">
-          <div class="splash-logo" aria-hidden="true">
-            <div class="logo-rays">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <!-- Open Book + Clock Illustration -->
-            <svg class="logo-svg" viewBox="0 0 120 110" fill="none">
-              <circle cx="60" cy="40" r="24" fill="#FFFFFF" stroke="var(--primary)" stroke-width="4.5"/>
-              <circle cx="60" cy="40" r="18" fill="var(--primary-soft)"/>
-              <path d="M60 28V40L68 45" stroke="var(--primary-dark)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M16 54C32 48 48 52 60 66C72 52 88 48 104 54V88C88 82 72 86 60 98C48 86 32 82 16 88V54Z" fill="#FFFFFF" stroke="var(--primary)" stroke-width="4.5" stroke-linejoin="round"/>
-              <path d="M60 66V98" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M26 64C36 61 46 63 53 71" stroke="var(--primary-mid)" stroke-width="3" stroke-linecap="round"/>
-              <path d="M94 64C84 61 74 63 67 71" stroke="var(--primary-mid)" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h1 class="splash-title">Study Timer</h1>
-          <p class="splash-tagline">Focus today,<br />Achieve more tomorrow.</p>
-
-          <button class="btn-primary splash-btn" id="enterAppBtn" type="button">
-            Mulai Belajar
-          </button>
+      <div class="duo-stats-pills">
+        <div class="duo-pill streak-pill" title="Focus Streak">
+          <span>🔥</span>
+          <span id="topStreakCount">0</span>
         </div>
-      </section>
-
-      <!-- SCREEN 2: TIMER (HOME) -->
-      <section class="screen screen-timer" id="screenTimer" aria-label="Pomodoro Timer">
-        <div class="wave-bg wave-soft-bottom"></div>
-
-        <div class="app-topbar">
-          <button class="icon-btn" id="openGuideBtn" type="button" aria-label="Panduan Pomodoro">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <line x1="4" y1="7" x2="20" y2="7"/>
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <line x1="4" y1="17" x2="20" y2="17"/>
-            </svg>
-          </button>
-
-          <div class="mode-switcher" role="tablist" aria-label="Mode Timer">
-            <button class="mode-pill active" id="modeStudyBtn" role="tab" aria-selected="true" type="button">Study</button>
-            <button class="mode-pill" id="modeBreakBtn" role="tab" aria-selected="false" type="button">Break</button>
-          </div>
-
-          <button class="icon-btn" id="openSettingsBtn" type="button" aria-label="Pengaturan">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.37 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
-            </svg>
-          </button>
+        <div class="duo-pill xp-pill" title="Total Focus XP">
+          <span>⚡</span>
+          <span id="topXpCount">0 XP</span>
         </div>
-
-        <div class="timer-center">
-          <!-- Circular Progress Ring -->
-          <div class="ring-wrapper">
-            <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
-              <defs>
-                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="var(--primary-mid)" />
-                  <stop offset="100%" stop-color="var(--primary)" />
-                </linearGradient>
-              </defs>
-              <circle class="ring-track" cx="120" cy="120" r="102" />
-              <circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="102" />
-              <!-- Knob indicator -->
-              <g id="ringKnobGroup" transform="rotate(0 120 120)">
-                <circle class="ring-knob-outer" cx="120" cy="18" r="8" />
-                <circle class="ring-knob-inner" cx="120" cy="18" r="3.5" />
-              </g>
-            </svg>
-
-            <div class="ring-inner">
-              <div class="mode-icon" id="timerModeIcon" aria-hidden="true">
-                <!-- Graduation Cap -->
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.73L4.95 12.88 5 17.5c0 1.93 3.13 3.5 7 3.5s7-1.57 7-3.5l.05-4.62L12 16.73z"/>
-                </svg>
-              </div>
-              <div class="timer-display" id="timerDisplay">25:00</div>
-              <div class="timer-label" id="timerModeLabel">Study</div>
-            </div>
-          </div>
-
-          <!-- Motivation Badge -->
-          <div class="motivation-chip">
-            <span class="motivation-sparkles" aria-hidden="true">✨</span>
-            <span class="motivation-icon" aria-hidden="true">🎯</span>
-            <span id="motivationText">Stay focused!</span>
-          </div>
-
-          <!-- Session Meta Info -->
-          <div class="session-meta" id="sessionMeta">
-            Sesi hari ini: <strong id="todaySessionsCount">0</strong> • Auto-switch: <strong id="autoSwitchState">ON</strong>
-          </div>
-
-          <!-- Timer Controls -->
-          <div class="timer-controls">
-            <button class="ctrl-btn ctrl-secondary" id="resetBtn" type="button" aria-label="Reset Timer" title="Reset">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-                <path d="M3 3v5h5"/>
-              </svg>
-            </button>
-
-            <button class="ctrl-btn ctrl-primary" id="startPauseBtn" type="button" aria-label="Start Timer" title="Start / Pause">
-              <svg id="playIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5.14v14l11-7-11-7z"/>
-              </svg>
-              <svg id="pauseIcon" class="hidden" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="6" y="5" width="4.5" height="14" rx="1.5"/>
-                <rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/>
-              </svg>
-            </button>
-
-            <button class="ctrl-btn ctrl-secondary" id="skipBtn" type="button" aria-label="Lewati ke Sesi Berikutnya" title="Skip / Ganti Sesi">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M4 5.5v13l8.5-6.5L4 5.5zm9.5 0v13L22 12l-8.5-6.5z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SCREEN 3: SETTINGS -->
-      <section class="screen screen-settings" id="screenSettings" aria-label="Settings">
-        <div class="subpage-header">
-          <button class="icon-btn" id="backFromSettingsBtn" type="button" aria-label="Kembali">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 18 9 12 15 6"/>
-            </svg>
-          </button>
-          <h2 class="subpage-title">Settings</h2>
-          <span class="header-spacer"></span>
-        </div>
-
-        <div class="scroll-content">
-          <div class="settings-group">
-            <h3 class="group-label">Timer Duration</h3>
-
-            <button class="setting-card clickable" id="editStudyDurationBtn" type="button">
-              <div class="setting-left">
-                <span class="setting-icon">🎓</span>
-                <span>Study Time</span>
-              </div>
-              <div class="setting-right">
-                <span class="setting-value" id="settingStudyVal">25 min</span>
-                <span class="chevron">›</span>
-              </div>
-            </button>
-
-            <button class="setting-card clickable" id="editBreakDurationBtn" type="button">
-              <div class="setting-left">
-                <span class="setting-icon">☕</span>
-                <span>Break Time</span>
-              </div>
-              <div class="setting-right">
-                <span class="setting-value" id="settingBreakVal">5 min</span>
-                <span class="chevron">›</span>
-              </div>
-            </button>
-
-            <div class="setting-card">
-              <div class="setting-left">
-                <span class="setting-icon">🔄</span>
-                <span>Auto-Switch Study &amp; Break</span>
-              </div>
-              <label class="toggle-switch">
-                <input type="checkbox" id="autoSwitchToggle" checked />
-                <span class="toggle-slider"></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="settings-group">
-            <h3 class="group-label">Notifications</h3>
-            <div class="setting-card">
-              <div class="setting-left">
-                <span class="setting-icon">🔔</span>
-                <span>Enable Notifications</span>
-              </div>
-              <label class="toggle-switch">
-                <input type="checkbox" id="notifToggle" checked />
-                <span class="toggle-slider"></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="settings-group">
-            <h3 class="group-label">Sound</h3>
-            <button class="setting-card clickable" id="cycleSoundBtn" type="button">
-              <div class="setting-left">
-                <span class="setting-icon">🎵</span>
-                <span>Timer Sound</span>
-              </div>
-              <div class="setting-right">
-                <span class="setting-value" id="settingSoundVal">Classic</span>
-                <span class="chevron">›</span>
-              </div>
-            </button>
-          </div>
-
-          <div class="settings-group">
-            <h3 class="group-label">Theme</h3>
-            <div class="theme-picker" id="themePicker">
-              <button class="theme-swatch active" data-theme-choice="purple" style="--swatch:#7C6BC4" aria-label="Ungu Pastel" type="button"></button>
-              <button class="theme-swatch" data-theme-choice="blue" style="--swatch:#7AA7E9" aria-label="Biru Pastel" type="button"></button>
-              <button class="theme-swatch" data-theme-choice="teal" style="--swatch:#6AC2B8" aria-label="Mint Pastel" type="button"></button>
-              <button class="theme-swatch" data-theme-choice="pink" style="--swatch:#EF9AB8" aria-label="Pink Pastel" type="button"></button>
-              <button class="theme-swatch" data-theme-choice="peach" style="--swatch:#F6C28B" aria-label="Peach Pastel" type="button"></button>
-            </div>
-          </div>
-
-          <button class="btn-primary save-settings-btn" id="saveSettingsBtn" type="button">Save</button>
-        </div>
-      </section>
-
-      <!-- SCREEN 4: STATS (YOUR PROGRESS) -->
-      <section class="screen screen-stats" id="screenStats" aria-label="Study Statistics">
-        <div class="subpage-header centered">
-          <h2 class="subpage-title">
-            <span class="title-icon">📊</span> Your Progress
-          </h2>
-        </div>
-
-        <div class="scroll-content">
-          <div class="timeframe-tabs" role="tablist">
-            <button class="tf-tab active" data-tf="week" type="button">This Week</button>
-            <button class="tf-tab" data-tf="month" type="button">This Month</button>
-            <button class="tf-tab" data-tf="all" type="button">All Time</button>
-          </div>
-
-          <!-- Focus Streak Card -->
-          <div class="stat-card streak-card">
-            <div class="streak-info">
-              <div class="streak-label">🔥 Focus Streak</div>
-              <div class="streak-value" id="statStreak">0 days</div>
-            </div>
-            <div class="streak-trophy" aria-hidden="true">🏆</div>
-          </div>
-
-          <!-- Two-Column Summary Cards -->
-          <div class="stat-grid">
-            <div class="stat-card mini-card">
-              <div class="mini-icon purple-circle">🕒</div>
-              <div class="mini-label">Total Study Time</div>
-              <div class="mini-value" id="statTotalTime">0 min</div>
-            </div>
-            <div class="stat-card mini-card">
-              <div class="mini-icon green-circle">✓</div>
-              <div class="mini-label">Completed Sessions</div>
-              <div class="mini-value" id="statSessions">0 times</div>
-            </div>
-          </div>
-
-          <!-- Study Activity Bar Chart -->
-          <div class="stat-card chart-card">
-            <div class="chart-header">
-              <h3 class="chart-title">Study Activity</h3>
-              <span class="chart-hint" id="chartTooltip">Tap bar for detail</span>
-            </div>
-            <div class="bar-chart" id="barChart">
-              <!-- Generated dynamically by JS -->
-            </div>
-          </div>
-
-          <!-- Encouragement Card -->
-          <div class="stat-card encourage-card">
-            <span class="encourage-star" aria-hidden="true">⭐</span>
-            <div>
-              <strong>You're doing great!</strong>
-              <p>Keep going, future you will thank you 😊</p>
-            </div>
-          </div>
-
-          <!-- Demo / Reset Actions for Exam Presentation -->
-          <div class="stats-actions">
-            <button class="btn-outline-sm" id="seedDemoBtn" type="button">Muat Data Contoh</button>
-            <button class="btn-outline-sm danger" id="resetStatsBtn" type="button">Reset Statistik</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SCREEN 5: ACHIEVEMENT -->
-      <section class="screen screen-achievement" id="screenAchievement" aria-label="Achievements">
-        <div class="subpage-header centered">
-          <h2 class="subpage-title">
-            <span class="title-icon">🏆</span> Achievement
-          </h2>
-        </div>
-
-        <div class="scroll-content">
-          <div class="stat-card ach-summary-card">
-            <div>
-              <div class="ach-summary-label">Pencapaian Terbuka</div>
-              <div class="ach-summary-count"><span id="achUnlockedCount">0</span> / <span id="achTotalCount">6</span> Badges</div>
-            </div>
-            <div class="ach-progress-ring-text" id="achPercent">0%</div>
-          </div>
-
-          <div class="ach-list" id="achievementList">
-            <!-- Generated dynamically by JS -->
-          </div>
-        </div>
-      </section>
-
-      <!-- BOTTOM NAVIGATION BAR -->
-      <nav class="bottom-nav hidden" id="bottomNav" aria-label="Navigasi Utama">
-        <button class="nav-item active" data-target="screenTimer" type="button">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-          </svg>
-          <span>Timer</span>
+        <button class="icon-btn-3d" id="openSettingsBtn" type="button" aria-label="Pengaturan" title="Pengaturan">
+          ⚙️
         </button>
-        <button class="nav-item" data-target="screenStats" type="button">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-            <rect x="4" y="10" width="4" height="10" rx="1"/>
-            <rect x="10" y="5" width="4" height="15" rx="1"/>
-            <rect x="16" y="13" width="4" height="7" rx="1"/>
-          </svg>
-          <span>Stats</span>
-        </button>
-        <button class="nav-item" data-target="screenAchievement" type="button">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
-          </svg>
-          <span>Achievement</span>
-        </button>
-      </nav>
-
-      <!-- MODAL: CUSTOM DURATION PICKER -->
-      <div class="modal-backdrop hidden" id="durationModal" role="dialog" aria-modal="true" aria-labelledby="durationModalTitle">
-        <div class="modal-card">
-          <h3 id="durationModalTitle">Atur Durasi Belajar</h3>
-          <p class="modal-sub" id="durationModalSub">Pilih durasi (menit) sesuai kebutuhanmu</p>
-
-          <div class="stepper-row">
-            <button class="stepper-btn" id="stepperMinus" type="button" aria-label="Kurangi 1 menit">−</button>
-            <div class="stepper-value">
-              <input type="number" id="durationInput" min="1" max="120" value="25" aria-label="Durasi dalam menit" />
-              <span>menit</span>
-            </div>
-            <button class="stepper-btn" id="stepperPlus" type="button" aria-label="Tambah 1 menit">+</button>
-          </div>
-
-          <div class="preset-chips" id="presetChips">
-            <button class="preset-chip" data-val="15" type="button">15m</button>
-            <button class="preset-chip" data-val="25" type="button">25m</button>
-            <button class="preset-chip" data-val="45" type="button">45m</button>
-            <button class="preset-chip" data-val="60" type="button">60m</button>
-          </div>
-
-          <div class="modal-actions">
-            <button class="btn-ghost" id="cancelDurationBtn" type="button">Batal</button>
-            <button class="btn-primary" id="applyDurationBtn" type="button">Terapkan</button>
-          </div>
-        </div>
       </div>
+    </header>
 
-      <!-- MODAL: POMODORO GUIDE / EXAM INFO -->
-      <div class="modal-backdrop hidden" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
-        <div class="modal-card guide-card">
-          <h3 id="guideModalTitle">Tentang Study Timer</h3>
-          <p class="modal-sub">Alat bantu konsentrasi berbasis metode <strong>Pomodoro Timer</strong> untuk pelajar &amp; mahasiswa.</p>
-          <ul class="guide-list">
-            <li><strong>1. Focus (25 menit):</strong> Belajar fokus tanpa distraksi hingga timer habis.</li>
-            <li><strong>2. Break (5 menit):</strong> Istirahat singkat saat sesi selesai otomatis.</li>
-            <li><strong>3. Ulangi &amp; Lacak:</strong> Pantau total waktu, streak, dan buka badge konsistensi.</li>
+    <!-- Toast Notification -->
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite">
+      <span class="toast-icon" id="toastIcon">🔔</span>
+      <span class="toast-text" id="toastText">Sesi belajar selesai!</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-stage">
+      <!-- TAB 1: TIMER (LANGSUNG SIAP PAKAI) -->
+      <section class="screen active" id="screenTimer" aria-label="Timer Belajar">
+        <!-- Mode Selector (Study / Break) -->
+        <div class="mode-switcher" role="tablist" aria-label="Mode Timer">
+          <button class="mode-pill active" id="modeStudyBtn" role="tab" aria-selected="true" type="button">
+            🎓 Fokus Belajar
+          </button>
+          <button class="mode-pill" id="modeBreakBtn" role="tab" aria-selected="false" type="button">
+            ☕ Istirahat
+          </button>
+        </div>
+
+        <!-- Mascot Coach Bubble -->
+        <div class="mascot-card">
+          <div class="mascot-avatar" id="mascotAvatar" aria-hidden="true">🦉</div>
+          <div class="mascot-bubble">
+            <div class="mascot-name">Coach Lingo • Level <span id="userLevel">1</span></div>
+            <p id="mascotMessage">Siap fokus? Otak bekerja optimal dalam blok 25 menit sebelum perlu istirahat!</p>
+          </div>
+        </div>
+
+        <!-- Circular Progress Ring -->
+        <div class="ring-wrapper">
+          <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--primary-light)" />
+                <stop offset="100%" stop-color="var(--primary)" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="120" cy="120" r="102" />
+            <circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="102" />
+            <g id="ringKnobGroup" transform="rotate(0 120 120)">
+              <circle class="ring-knob-outer" cx="120" cy="18" r="9" />
+              <circle class="ring-knob-inner" cx="120" cy="18" r="4" />
+            </g>
+          </svg>
+
+          <div class="ring-inner">
+            <div class="mode-badge" id="timerModeLabel">STUDY</div>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="xp-reward-tag" id="xpRewardTag">+25 XP saat selesai</div>
+          </div>
+        </div>
+
+        <!-- Session Meta -->
+        <div class="session-meta">
+          Sesi hari ini: <strong id="todaySessionsCount">0</strong> • Auto-switch: <strong id="autoSwitchState">ON</strong>
+        </div>
+
+        <!-- Duolingo 3D Tactile Controls -->
+        <div class="timer-controls">
+          <button class="btn-3d btn-gray btn-round" id="resetBtn" type="button" aria-label="Reset Timer" title="Reset">
+            ↺
+          </button>
+
+          <button class="btn-3d btn-green btn-start" id="startPauseBtn" type="button" aria-label="Start Timer">
+            <span id="startPauseLabel">MULAI</span>
+          </button>
+
+          <button class="btn-3d btn-gray btn-round" id="skipBtn" type="button" aria-label="Ganti Sesi" title="Lewati ke Sesi Berikutnya">
+            ⏭
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: SAINS & PROYEK (TUJUAN A & HASIL SISWA D) -->
+      <section class="screen" id="screenScience" aria-label="Sains Saraf dan Tujuan Proyek">
+        <div class="section-header">
+          <h2>🧠 Sains Fokus &amp; Proyek</h2>
+          <p>Hubungan sistem saraf, konsentrasi, dan target proyek</p>
+        </div>
+
+        <!-- Hubungan Sistem Saraf -->
+        <article class="duo-card highlight-blue">
+          <div class="card-tag tag-blue">SISTEM SARAF &amp; KONSENTRASI</div>
+          <h3>Bagaimana Otak Mengatur Perhatian?</h3>
+          <ul class="science-list">
+            <li>
+              <strong>Korteks Prefrontal:</strong> Pusat kendali perhatian (*executive function*) yang bertugas menyaring distraksi saat belajar.
+            </li>
+            <li>
+              <strong>Dopamin &amp; Noradrenalin:</strong> Neurotransmiter yang menjaga kewaspadaan. Sesi singkat 25 menit menjaga kadarnya stabil tanpa kelelahan.
+            </li>
+            <li>
+              <strong>Pentingnya Istirahat 5 Menit:</strong> Memberi waktu sinapsis memulihkan energi (*neural recovery*) sehingga daya ingat dan ketepatan jawaban tetap tinggi.
+            </li>
           </ul>
-          <button class="btn-primary" id="closeGuideBtn" type="button">Mengerti</button>
+        </article>
+
+        <!-- A. Tujuan Proyek -->
+        <article class="duo-card">
+          <div class="card-tag tag-purple">A. TUJUAN PROYEK</div>
+          <h3>Kompetensi yang Dicapai</h3>
+          <div class="checklist-group" id="objectivesList">
+            <label class="check-row">
+              <input type="checkbox" data-check="obj1" />
+              <span>Memahami hubungan sistem saraf dengan perhatian dan konsentrasi.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check="obj2" />
+              <span>Menjelaskan pentingnya pengaturan waktu belajar dan istirahat.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check="obj3" />
+              <span>Membuat timer belajar sederhana yang fungsional.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check="obj4" />
+              <span>Menguji pengaruh penggunaan timer terhadap fokus siswa.</span>
+            </label>
+          </div>
+        </article>
+
+        <!-- D. Hasil Siswa -->
+        <article class="duo-card">
+          <div class="card-tag tag-gold">D. CHECKLIST HASIL SISWA</div>
+          <h3>Tagihan Produk &amp; Presentasi</h3>
+          <div class="checklist-group" id="deliverablesList">
+            <label class="check-row">
+              <input type="checkbox" data-check="del1" checked />
+              <span>1. Prototipe / produk rekayasa (Study Timer siap pakai).</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check="del2" />
+              <span>2. Laporan pengujian produk.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check="del3" />
+              <span>3. Tabel data hasil pengujian (5 responden).</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check="del4" />
+              <span>4. Media presentasi (PPT atau poster).</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-check="del5" />
+              <span>5. Presentasi dan demonstrasi produk.</span>
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: UJI FOKUS (DATA B, GRAFIK, & ANALISIS C) -->
+      <section class="screen" id="screenLab" aria-label="Pengujian Fokus dan Analisis">
+        <div class="section-header">
+          <h2>🔬 Lab Uji Fokus (5 Responden)</h2>
+          <p>Isi data responden, lihat rumus otomatis, grafik &amp; analisis</p>
+        </div>
+
+        <!-- B. Tabel Data 5 Responden -->
+        <article class="duo-card">
+          <div class="card-header-row">
+            <div>
+              <div class="card-tag tag-purple">B. DATA HASIL PENGUJIAN</div>
+              <h3>Tabel 5 Responden (Skor 1–5)</h3>
+            </div>
+            <div class="lab-btn-group">
+              <button class="btn-3d btn-mini btn-blue" id="fillSampleLabBtn" type="button">Isi Contoh</button>
+              <button class="btn-3d btn-mini btn-green" id="exportCsvBtn" type="button">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="formula-info">
+            Rumus Perubahan: <code>=C2-B2</code> • Keterangan: <code>=IF(D2&gt;0,"Meningkat",IF(D2=0,"Tetap","Menurun"))</code>
+          </div>
+
+          <div class="table-scroll">
+            <table class="lab-table" id="labTable">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Responden (A)</th>
+                  <th>Sebelum (B)</th>
+                  <th>Sesudah (C)</th>
+                  <th>Perubahan (D)</th>
+                  <th>Keterangan (E)</th>
+                </tr>
+              </thead>
+              <tbody id="labTableBody">
+                <!-- Diisi oleh app.js -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- B.5 Column Chart Perbandingan Sebelum vs Sesudah -->
+        <article class="duo-card">
+          <div class="card-tag tag-blue">GRAFIK BATANG (COLUMN CHART)</div>
+          <h3>Perbandingan Skor Fokus Sebelum vs Sesudah</h3>
+          <div class="chart-legend">
+            <span><i class="legend-dot before"></i> Sebelum Timer</span>
+            <span><i class="legend-dot after"></i> Sesudah Timer</span>
+          </div>
+          <div class="column-chart" id="labColumnChart">
+            <!-- Diisi oleh app.js -->
+          </div>
+        </article>
+
+        <!-- B.6 Kesimpulan Pengamatan -->
+        <article class="duo-card">
+          <div class="card-tag tag-green">KESIMPULAN PENGAMATAN</div>
+          <h3>Kesimpulan Hasil Uji</h3>
+          <p class="auto-summary" id="labAutoSummary">Ringkasan otomatis akan muncul di sini.</p>
+          <textarea class="duo-textarea" id="labConclusion" rows="3" placeholder="Tulis kesimpulan pengamatanmu berdasarkan tabel dan grafik di atas..."></textarea>
+        </article>
+
+        <!-- C. Pertanyaan Analisis -->
+        <article class="duo-card">
+          <div class="card-tag tag-gold">C. PERTANYAAN ANALISIS</div>
+          <h3>Jawab Pertanyaan Evaluasi</h3>
+          <div class="qa-list" id="qaList">
+            <!-- Diisi oleh app.js -->
+          </div>
+          <button class="btn-3d btn-purple btn-full" id="printReportBtn" type="button">
+            🖨️ Cetak / Simpan Laporan PDF
+          </button>
+        </article>
+      </section>
+
+      <!-- TAB 4: PROGRESS (STATISTIK & ACHIEVEMENT) -->
+      <section class="screen" id="screenProgress" aria-label="Statistik dan Pencapaian">
+        <div class="section-header">
+          <h2>🏆 Progres &amp; Pencapaian</h2>
+          <p>Pantau konsistensi belajar harian dan koleksi badge</p>
+        </div>
+
+        <div class="timeframe-tabs" role="tablist">
+          <button class="tf-tab active" data-tf="week" type="button">Minggu Ini</button>
+          <button class="tf-tab" data-tf="month" type="button">Bulan Ini</button>
+          <button class="tf-tab" data-tf="all" type="button">Semua</button>
+        </div>
+
+        <div class="stat-grid-3">
+          <div class="duo-card stat-mini">
+            <div class="stat-emoji">🔥</div>
+            <div class="stat-num" id="statStreak">0 hari</div>
+            <div class="stat-lbl">Streak</div>
+          </div>
+          <div class="duo-card stat-mini">
+            <div class="stat-emoji">⏱️</div>
+            <div class="stat-num" id="statTotalTime">0 mnt</div>
+            <div class="stat-lbl">Total Fokus</div>
+          </div>
+          <div class="duo-card stat-mini">
+            <div class="stat-emoji">✅</div>
+            <div class="stat-num" id="statSessions">0x</div>
+            <div class="stat-lbl">Sesi Selesai</div>
+          </div>
+        </div>
+
+        <article class="duo-card">
+          <div class="card-header-row">
+            <h3>Aktivitas Mingguan</h3>
+            <span class="chart-hint" id="chartTooltip">Tap batang</span>
+          </div>
+          <div class="bar-chart" id="barChart"></div>
+        </article>
+
+        <article class="duo-card">
+          <div class="card-header-row">
+            <h3>Badge Pencapaian</h3>
+            <span class="ach-pill"><span id="achUnlockedCount">0</span>/<span id="achTotalCount">6</span></span>
+          </div>
+          <div class="ach-list" id="achievementList"></div>
+        </article>
+
+        <div class="progress-actions">
+          <button class="btn-3d btn-mini btn-gray" id="seedDemoBtn" type="button">Muat Contoh Sesi</button>
+          <button class="btn-3d btn-mini btn-gray" id="resetStatsBtn" type="button">Reset Statistik</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (4 Tabs Ala Duolingo) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Utama">
+      <button class="nav-item active" data-target="screenTimer" type="button">
+        <span class="nav-ico">⏱️</span>
+        <span>Timer</span>
+      </button>
+      <button class="nav-item" data-target="screenScience" type="button">
+        <span class="nav-ico">🧠</span>
+        <span>Sains</span>
+      </button>
+      <button class="nav-item" data-target="screenLab" type="button">
+        <span class="nav-ico">🔬</span>
+        <span>Uji Fokus</span>
+      </button>
+      <button class="nav-item" data-target="screenProgress" type="button">
+        <span class="nav-ico">🏆</span>
+        <span>Progres</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card modal-scroll">
+      <div class="modal-header">
+        <h3 id="settingsTitle">⚙️ Pengaturan Timer</h3>
+        <button class="close-x" id="closeSettingsBtn" type="button" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="settings-block">
+        <label class="setting-row">
+          <span>🎓 Durasi Belajar (menit)</span>
+          <input type="number" id="inputStudyMin" min="1" max="120" value="25" />
+        </label>
+        <label class="setting-row">
+          <span>☕ Durasi Istirahat (menit)</span>
+          <input type="number" id="inputBreakMin" min="1" max="60" value="5" />
+        </label>
+        <label class="setting-row">
+          <span>🔄 Auto-Switch Belajar &amp; Istirahat</span>
+          <input type="checkbox" id="autoSwitchToggle" checked />
+        </label>
+        <label class="setting-row">
+          <span>🔔 Notifikasi Browser</span>
+          <input type="checkbox" id="notifToggle" checked />
+        </label>
+        <div class="setting-row clickable" id="cycleSoundBtn">
+          <span>🎵 Suara Timer</span>
+          <strong id="settingSoundVal">Classic ›</strong>
         </div>
       </div>
-    </main>
+
+      <div class="settings-block">
+        <div class="theme-label">🎨 Tema Warna Pastel</div>
+        <div class="theme-picker">
+          <button class="theme-swatch active" data-theme-choice="purple" style="--swatch:#7C5CFF" aria-label="Ungu Pastel" type="button"></button>
+          <button class="theme-swatch" data-theme-choice="blue" style="--swatch:#1CB0F6" aria-label="Biru Cerah" type="button"></button>
+          <button class="theme-swatch" data-theme-choice="teal" style="--swatch:#38B2AC" aria-label="Mint Segar" type="button"></button>
+          <button class="theme-swatch" data-theme-choice="pink" style="--swatch:#EC6B9A" aria-label="Pink Pastel" type="button"></button>
+          <button class="theme-swatch" data-theme-choice="peach" style="--swatch:#F59E0B" aria-label="Kuning Emas" type="button"></button>
+        </div>
+      </div>
+
+      <button class="btn-3d btn-green btn-full" id="saveSettingsBtn" type="button">Simpan Pengaturan</button>
+    </div>
   </div>
 
   <script src="app.js"></script>

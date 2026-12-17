@@ -20,130 +20,120 @@
 
   const QUIZ_BANK = {
     ict: {
-      label: 'UNIT 1 • ICT',
+      label: 'UNIT 1 • ICT (SEMESTER 1)',
       tagClass: 'tag-blue',
       questions: [
         {
-          q: 'Rumus spreadsheet yang tepat untuk menampilkan "Meningkat" jika nilai sel D2 lebih dari 0, "Tetap" jika 0, dan "Menurun" jika kurang dari 0 adalah...',
-          options: [
-            '=SUM(D2>0,"Meningkat","Menurun")',
-            '=IF(D2>0,"Meningkat",IF(D2=0,"Tetap","Menurun"))',
-            '=COUNTIF(D2,"Meningkat")',
-            '=AVERAGE(D2,0)'
-          ],
+          q: 'Aplikasi di komputer atau HP yang digunakan untuk membuka situs web (seperti Chrome atau Edge) disebut...',
+          options: ['Spreadsheet', 'Browser', 'Antivirus', 'Printer'],
           answer: 1,
-          exp: 'Fungsi IF bertingkat memeriksa kondisi D2>0 terlebih dahulu, lalu D2=0, dan sisanya "Menurun".'
+          exp: 'Browser (peramban) adalah aplikasi untuk mengakses dan menampilkan halaman web di internet.'
         },
         {
-          q: 'Dalam pemrograman dan pemecahan masalah, urutan langkah logis dan sistematis untuk menyelesaikan tugas disebut...',
-          options: ['Browser', 'Algoritma', 'Hardware', 'Domain'],
-          answer: 1,
-          exp: 'Algoritma adalah langkah-langkah logis yang terstruktur untuk menyelesaikan suatu masalah.'
-        },
-        {
-          q: 'Protokol web yang mengenkripsi pertukaran data antara browser dan server agar lebih aman adalah...',
-          options: ['HTTP', 'FTP', 'HTTPS', 'SMTP'],
-          answer: 2,
-          exp: 'HTTPS (Hypertext Transfer Protocol Secure) menambahkan enkripsi SSL/TLS.'
-        },
-        {
-          q: 'Upaya penipuan digital dengan menyamar sebagai pihak tepercaya untuk mencuri kata sandi disebut...',
-          options: ['Phishing', 'Debugging', 'Rendering', 'Caching'],
+          q: 'Rumus sederhana di Excel atau Google Sheets untuk menjumlahkan data dari sel B2 sampai B6 adalah...',
+          options: ['=SUM(B2:B6)', '=MIN(B2:B6)', '=IF(B2:B6)', '=TEXT(B2:B6)'],
           answer: 0,
-          exp: 'Phishing memancing korban agar memberikan data sensitif lewat tautan atau pesan palsu.'
+          exp: 'Fungsi SUM digunakan untuk menjumlahkan angka dalam rentang sel tertentu.'
         },
         {
-          q: 'Bagian kode web yang berfungsi mengatur tampilan warna, ukuran huruf, dan tata letak (layout) adalah...',
-          options: ['SQL', 'CSS', 'JSON', 'DNS'],
+          q: 'Contoh kata sandi (password) yang paling aman untuk akun belajar adalah...',
+          options: ['123456', 'tanggal lahir', 'Kombinasi huruf besar, kecil, & angka', 'namasaya'],
+          answer: 2,
+          exp: 'Kata sandi yang kuat menggabungkan huruf besar, huruf kecil, angka, dan simbol.'
+        },
+        {
+          q: 'Perangkat lunak yang digunakan untuk membuat slide presentasi di kelas adalah...',
+          options: ['PowerPoint / Google Slides', 'Calculator', 'Paint', 'Notepad'],
+          answer: 0,
+          exp: 'PowerPoint dan Google Slides dibuat khusus untuk menyusun materi presentasi.'
+        },
+        {
+          q: 'Jaringan komputer global yang menghubungkan jutaan perangkat di seluruh dunia disebut...',
+          options: ['Bluetooth', 'Internet', 'Flashdisk', 'Keyboard'],
           answer: 1,
-          exp: 'CSS (Cascading Style Sheets) mengatur gaya visual halaman web, sedangkan HTML mengatur strukturnya.'
+          exp: 'Internet memungkinkan pertukaran informasi dan komunikasi jarak jauh di seluruh dunia.'
         }
       ]
     },
     research: {
-      label: 'UNIT 2 • STUDENT RESEARCH',
+      label: 'UNIT 2 • STUDENT RESEARCH (SEMESTER 1)',
       tagClass: 'tag-purple',
       questions: [
         {
-          q: 'Dalam penelitian "Pengaruh Penggunaan Timer Belajar terhadap Fokus Siswa", yang menjadi variabel bebas adalah...',
+          q: 'Langkah paling awal sebelum memulai sebuah penelitian sederhana adalah...',
           options: [
-            'Skor fokus siswa',
-            'Penggunaan timer belajar',
-            'Jumlah soal ujian',
-            'Nama responden'
+            'Mencetak laporan akhir',
+            'Menentukan topik dan masalah yang ingin diteliti',
+            'Membuat grafik batang',
+            'Membagikan hadiah'
           ],
           answer: 1,
-          exp: 'Variabel bebas adalah faktor yang sengaja diberikan/diubah untuk melihat pengaruhnya.'
+          exp: 'Penelitian selalu diawali dengan menemukan topik atau pertanyaan masalah yang jelas.'
         },
         {
-          q: 'Dugaan sementara yang dirumuskan peneliti sebelum melakukan pengujian data disebut...',
-          options: ['Hipotesis', 'Daftar Pustaka', 'Abstrak', 'Lampiran'],
+          q: 'Orang yang menjawab pertanyaan atau ikut diuji dalam penelitian disebut...',
+          options: ['Responden', 'Editor', 'Moderator', 'Kameramen'],
           answer: 0,
-          exp: 'Hipotesis adalah jawaban sementara yang akan diuji kebenarannya melalui eksperimen.'
+          exp: 'Responden adalah pihak yang memberikan data atau tanggapan dalam suatu penelitian.'
         },
         {
-          q: 'Mengapa peneliti perlu mencatat skor sebelum dan sesudah perlakuan pada responden yang sama?',
+          q: 'Mengapa data hasil pengamatan sebaiknya disusun dalam bentuk tabel?',
           options: [
-            'Agar tabel terlihat penuh',
-            'Untuk mengukur perubahan (selisih) secara objektif',
-            'Supaya tidak perlu membuat grafik',
-            'Agar semua nilai menjadi 5'
+            'Supaya sulit dibaca',
+            'Agar data rapi, jelas, dan mudah dibandingkan',
+            'Supaya kertas cepat habis',
+            'Agar tidak perlu dihitung'
           ],
           answer: 1,
-          exp: 'Data sebelum-sesudah memungkinkan kita menghitung selisih perubahan skor secara terukur.'
+          exp: 'Tabel membantu merapikan angka dan informasi sehingga pola datanya mudah dilihat.'
         },
         {
-          q: 'Grafik yang paling tepat untuk membandingkan skor fokus sebelum dan sesudah pada 5 responden adalah...',
-          options: ['Column Chart (Grafik Batang)', 'Diagram Venn', 'Peta Konsep', 'Flowchart'],
+          q: 'Dugaan sementara atau jawaban awal sebelum data dikumpulkan disebut...',
+          options: ['Hipotesis', 'Biodata', 'Daftar Isi', 'Penutup'],
           answer: 0,
-          exp: 'Column Chart memudahkan perbandingan nilai antar kategori/responden secara berdampingan.'
+          exp: 'Hipotesis adalah perkiraan awal yang akan dibuktikan kebenarannya lewat pengamatan.'
         },
         {
-          q: 'Langkah terakhir setelah mengumpulkan data dan menganalisis grafik dalam penelitian siswa adalah...',
-          options: [
-            'Menghapus data lama',
-            'Menarik kesimpulan berdasarkan bukti data',
-            'Mengganti nama responden',
-            'Mengubah rumus agar selalu meningkat'
-          ],
+          q: 'Bagian paling akhir yang berisi ringkasan hasil penelitian sesuai data yang diperoleh adalah...',
+          options: ['Judul', 'Kesimpulan', 'Kata Pengantar', 'Sampul'],
           answer: 1,
-          exp: 'Kesimpulan harus disusun secara jujur sesuai hasil pengamatan dan analisis data.'
+          exp: 'Kesimpulan merangkum temuan utama berdasarkan data yang sudah dikumpulkan.'
         }
       ]
     },
     ipa: {
-      label: 'UNIT 3 • IPA KELAS 9',
+      label: 'UNIT 3 • IPA KELAS 9 (SEMESTER 1)',
       tagClass: 'tag-green',
       questions: [
         {
-          q: 'Bagian otak yang berperan utama dalam mengatur perhatian, fokus, dan pengambilan keputusan saat belajar adalah...',
-          options: ['Korteks Prefrontal', 'Sumsum Tulang Belakang', 'Medula Oblongata', 'Saraf Sensorik Kaki'],
+          q: 'Organ utama pada sistem saraf pusat yang berfungsi sebagai pusat kendali tubuh dan konsentrasi belajar adalah...',
+          options: ['Otak', 'Lambung', 'Jantung', 'Ginjal'],
           answer: 0,
-          exp: 'Korteks prefrontal di bagian depan otak berfungsi sebagai pusat kendali fokus dan fungsi eksekutif.'
+          exp: 'Otak mengolah informasi, mengatur fokus, ingatan, dan mengendalikan seluruh aktivitas tubuh.'
         },
         {
-          q: 'Unit terkecil penyusun sistem saraf yang berfungsi menghantarkan impuls listrik adalah...',
-          options: ['Nefron', 'Neuron', 'Alveolus', 'Trombosit'],
+          q: 'Pembelahan sel yang menghasilkan 2 sel anakan yang identik dan berfungsi untuk pertumbuhan tubuh adalah...',
+          options: ['Mitosis', 'Meiosis', 'Fotosintesis', 'Respirasi'],
+          answer: 0,
+          exp: 'Mitosis terjadi pada sel tubuh untuk pertumbuhan dan mengganti sel yang rusak.'
+        },
+        {
+          q: 'Peristiwa jatuhnya serbuk sari ke kepala putik pada bunga tumbuhan disebut...',
+          options: ['Penyerbukan', 'Penguapan', 'Pencernaan', 'Pengembunan'],
+          answer: 0,
+          exp: 'Penyerbukan adalah tahap awal perkembangbiakan generatif pada tumbuhan berbiji.'
+        },
+        {
+          q: 'Dalam listrik statis, jika dua benda bermuatan listrik sejenis (sama-sama positif) didekatkan, maka keduanya akan...',
+          options: ['Tarik-menarik', 'Tolak-menolak', 'Diam saja', 'Melebur'],
           answer: 1,
-          exp: 'Neuron (sel saraf) menghantarkan impuls dari reseptor ke sistem saraf pusat dan efektor.'
+          exp: 'Muatan sejenis saling tolak-menolak, sedangkan muatan berbeda jenis saling tarik-menarik.'
         },
         {
-          q: 'Pada pewarisan sifat (Hukum Mendel), persilangan antara individu bergenotipe Aa dengan Aa akan menghasilkan rasio genotipe...',
-          options: ['1 : 1', '3 : 1', '1 : 2 : 1', '2 : 1'],
+          q: 'Partikel penyusun atom yang memiliki muatan listrik negatif adalah...',
+          options: ['Proton', 'Neutron', 'Elektron', 'Foton'],
           answer: 2,
-          exp: 'Persilangan monohibrid heterozigot (Aa × Aa) menghasilkan AA : Aa : aa = 1 : 2 : 1.'
-        },
-        {
-          q: 'Berdasarkan Hukum Ohm, jika hambatan R = 10 Ω dan arus listrik I = 2 A, maka besar tegangan listrik (V) adalah...',
-          options: ['5 Volt', '12 Volt', '20 Volt', '0,2 Volt'],
-          answer: 2,
-          exp: 'Rumus Hukum Ohm: V = I × R = 2 A × 10 Ω = 20 Volt.'
-        },
-        {
-          q: 'Contoh penerapan bioteknologi konvensional dalam kehidupan sehari-hari adalah pembuatan...',
-          options: ['Tempe menggunakan Rhizopus oryzae', 'Tanaman transgenik anti hama', 'Kloning domba Dolly', 'Insulin rekombinan'],
-          answer: 0,
-          exp: 'Tempe memanfaatkan fermentasi jamur Rhizopus oryzae secara tradisional (bioteknologi konvensional).'
+          exp: 'Elektron bermuatan negatif, proton bermuatan positif, dan neutron tidak bermuatan (netral).'
         }
       ]
     }

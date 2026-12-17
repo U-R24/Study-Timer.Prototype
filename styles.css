@@ -607,7 +607,8 @@ body {
 }
 
 .quiz-question-box {
-  margin-bottom: 16px;
+  min-height: 92px;
+  margin-bottom: 14px;
 }
 
 .quiz-question-text {
@@ -621,6 +622,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-height: 256px;
   margin-bottom: 16px;
 }
 
@@ -681,7 +683,7 @@ body {
 .quiz-feedback {
   padding: 12px 14px;
   border-radius: 16px;
-  margin-bottom: 12px;
+  margin-top: 12px;
 }
 
 .quiz-feedback.is-correct {

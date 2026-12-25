@@ -440,6 +440,24 @@ body {
   border-bottom: 5px solid var(--duo-red-dark);
 }
 
+.btn-gold {
+  background: var(--duo-gold);
+  color: #3D2E00;
+  border-bottom: 5px solid var(--duo-gold-dark);
+}
+
+.btn-pink {
+  background: #EC6B9A;
+  color: #fff;
+  border-bottom: 5px solid #C94A79;
+}
+
+.btn-teal {
+  background: #38B2AC;
+  color: #fff;
+  border-bottom: 5px solid #288883;
+}
+
 .btn-gray {
   background: var(--card-bg);
   color: var(--text-main);
@@ -520,6 +538,13 @@ body {
 .tag-purple { background: var(--primary-soft); color: var(--primary); }
 .tag-blue { background: var(--duo-blue-soft); color: var(--duo-blue); }
 .tag-green { background: var(--duo-green-soft); color: var(--duo-green); }
+.tag-gold { background: rgba(255, 200, 0, 0.22); color: #B45309; }
+.tag-pink { background: rgba(236, 107, 154, 0.18); color: #C94A79; }
+.tag-teal { background: rgba(56, 178, 172, 0.18); color: #288883; }
+
+body.dark-mode .tag-gold { color: #FCD34D; }
+body.dark-mode .tag-pink { color: #F9A8C6; }
+body.dark-mode .tag-teal { color: #81E6D9; }
 
 /* Course Cards (Latihan Soal) */
 .course-list {
@@ -548,6 +573,9 @@ body {
 .bg-blue { background: var(--duo-blue-soft); }
 .bg-purple { background: var(--primary-soft); }
 .bg-green { background: var(--duo-green-soft); }
+.bg-gold { background: rgba(255, 200, 0, 0.2); }
+.bg-pink { background: rgba(236, 107, 154, 0.18); }
+.bg-teal { background: rgba(56, 178, 172, 0.18); }
 
 .course-info h3 {
   font-size: 16px;
@@ -624,6 +652,19 @@ body {
   gap: 10px;
   min-height: 256px;
   margin-bottom: 16px;
+}
+
+.quiz-options.boolean-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 12px;
+}
+
+.quiz-options.boolean-grid .quiz-option {
+  justify-content: center;
+  min-height: 84px;
+  font-size: 16px;
 }
 
 .quiz-option {

@@ -52,6 +52,26 @@
           options: ['Bluetooth', 'Internet', 'Flashdisk', 'Keyboard'],
           answer: 1,
           exp: 'Internet memungkinkan pertukaran informasi dan komunikasi jarak jauh di seluruh dunia.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: Tombol pintas (shortcut) Ctrl + C pada keyboard digunakan untuk menyalin teks atau file.',
+          options: ['Benar', 'Salah'],
+          answer: 0,
+          exp: 'Benar! Ctrl + C untuk menyalin (Copy), sedangkan Ctrl + V untuk menempel (Paste).'
+        },
+        {
+          q: 'Mesin pencari (search engine) yang sering digunakan untuk mencari referensi belajar di internet adalah...',
+          options: ['Google Search', 'Microsoft Paint', 'WinRAR', 'Task Manager'],
+          answer: 0,
+          exp: 'Google Search adalah mesin pencari untuk menemukan artikel, gambar, dan informasi di web.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: Kita boleh membagikan kode OTP atau password akun kepada teman dekat di media sosial.',
+          options: ['Benar', 'Salah'],
+          answer: 1,
+          exp: 'Salah! Kode OTP dan password bersifat rahasia dan tidak boleh dibagikan ke siapa pun.'
         }
       ]
     },
@@ -98,6 +118,26 @@
           options: ['Judul', 'Kesimpulan', 'Kata Pengantar', 'Sampul'],
           answer: 1,
           exp: 'Kesimpulan merangkum temuan utama berdasarkan data yang sudah dikumpulkan.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: Data penelitian boleh diubah-ubah sendiri agar hasilnya terlihat selalu bagus.',
+          options: ['Benar', 'Salah'],
+          answer: 1,
+          exp: 'Salah! Kejujuran data adalah prinsip utama dalam penelitian ilmiah.'
+        },
+        {
+          q: 'Cara mengumpulkan data dengan membagikan daftar pertanyaan tertulis kepada responden disebut...',
+          options: ['Kuesioner / Angket', 'Lukisan', 'Pidato', 'Puisi'],
+          answer: 0,
+          exp: 'Kuesioner atau angket berisi daftar pertanyaan terstruktur untuk dijawab responden.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: Grafik batang membantu kita membandingkan hasil sebelum dan sesudah pengujian dengan cepat.',
+          options: ['Benar', 'Salah'],
+          answer: 0,
+          exp: 'Benar! Visualisasi grafik membuat perbandingan kenaikan atau penurunan data langsung terlihat.'
         }
       ]
     },
@@ -134,6 +174,209 @@
           options: ['Proton', 'Neutron', 'Elektron', 'Foton'],
           answer: 2,
           exp: 'Elektron bermuatan negatif, proton bermuatan positif, dan neutron tidak bermuatan (netral).'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: Perkembangbiakan tumbuhan secara cangkok dan setek termasuk perkembangbiakan vegetatif buatan.',
+          options: ['Benar', 'Salah'],
+          answer: 0,
+          exp: 'Benar! Cangkok dan setek dilakukan dengan bantuan manusia tanpa peleburan sel kelamin.'
+        },
+        {
+          q: 'Alat yang digunakan untuk mendeteksi ada atau tidaknya muatan listrik statis pada suatu benda adalah...',
+          options: ['Elektroskop', 'Termometer', 'Barometer', 'Stetoskop'],
+          answer: 0,
+          exp: 'Elektroskop bekerja berdasarkan prinsip tolak-menolak muatan listrik pada daun logamnya.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: Istirahat singkat saat belajar membantu sel saraf memulihkan energi agar tidak cepat lelah.',
+          options: ['Benar', 'Salah'],
+          answer: 0,
+          exp: 'Benar! Jeda istirahat menjaga kerja sistem saraf tetap optimal.'
+        }
+      ]
+    },
+    math: {
+      label: 'UNIT 4 • MATEMATIKA KELAS 9 (SEM. 1)',
+      tagClass: 'tag-pink',
+      questions: [
+        {
+          q: 'Hasil dari 2³ × 2² adalah...',
+          options: ['2⁵ = 32', '2⁶ = 64', '4⁵ = 1024', '2¹ = 2'],
+          answer: 0,
+          exp: 'Sifat perkalian pangkat dengan basis sama: aᵐ × aⁿ = aᵐ⁺ⁿ, jadi 2³⁺² = 2⁵ = 32.'
+        },
+        {
+          q: 'Nilai dari 5⁰ adalah...',
+          options: ['0', '1', '5', 'Tidak terdefinisi'],
+          answer: 1,
+          exp: 'Setiap bilangan bukan nol yang dipangkatkan 0 hasilnya adalah 1.'
+        },
+        {
+          q: 'Hasil sederhana dari √36 + √16 adalah...',
+          options: ['10', '20', '52', '14'],
+          answer: 0,
+          exp: '√36 = 6 dan √16 = 4, sehingga 6 + 4 = 10.'
+        },
+        {
+          q: 'Bentuk sederhana dari √50 adalah...',
+          options: ['5√2', '2√5', '25√2', '10√5'],
+          answer: 0,
+          exp: '√50 = √(25 × 2) = √25 × √2 = 5√2.'
+        },
+        {
+          q: 'Pada persamaan kuadrat x² - 5x + 6 = 0, nilai a, b, dan c berturut-turut adalah...',
+          options: ['1, -5, 6', '1, 5, 6', '2, -5, 6', '0, -5, 6'],
+          answer: 0,
+          exp: 'Bentuk umum ax² + bx + c = 0, sehingga a = 1, b = -5, dan c = 6.'
+        },
+        {
+          q: 'Akar-akar dari persamaan kuadrat x² - 9 = 0 adalah...',
+          options: ['x = 3 atau x = -3', 'x = 9 atau x = -9', 'x = 3 saja', 'x = 0 atau x = 9'],
+          answer: 0,
+          exp: 'x² = 9, maka x = ±√9 yaitu x = 3 atau x = -3.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: Nilai dari (3²)³ sama dengan 3⁶.',
+          options: ['Benar', 'Salah'],
+          answer: 0,
+          exp: 'Benar! Pada pangkat yang dipangkatkan, pangkatnya dikalikan: 2 × 3 = 6.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: 2⁻² hasilnya adalah bilangan negatif (-4).',
+          options: ['Benar', 'Salah'],
+          answer: 1,
+          exp: 'Salah! Pangkat negatif artinya pecahan: 2⁻² = 1 / 2² = 1/4 (positif).'
+        }
+      ]
+    },
+    lang: {
+      label: 'UNIT 5 • BAHASA INDO & INGGRIS (SEM. 1)',
+      tagClass: 'tag-teal',
+      questions: [
+        {
+          q: 'Teks yang bertujuan memaparkan hasil kegiatan percobaan atau eksperimen secara objektif disebut teks...',
+          options: ['Laporan Percobaan', 'Cerpen', 'Pantun', 'Dongeng'],
+          answer: 0,
+          exp: 'Teks laporan percobaan memuat tujuan, alat/bahan, langkah, hasil, dan simpulan.'
+        },
+        {
+          q: 'Tujuan utama dari teks pidato persuasif adalah...',
+          options: [
+            'Mengajak atau meyakinkan pendengar untuk melakukan sesuatu',
+            'Menceritakan kisah khayalan',
+            'Menjelaskan cara memasak mie',
+            'Menghibur dengan teka-teki'
+          ],
+          answer: 0,
+          exp: 'Kata persuasif berarti membujuk atau mengajak audiens mengikuti gagasan pembicara.'
+        },
+        {
+          q: 'Ungkapan bahasa Inggris yang tepat untuk memberi selamat kepada teman yang juara lomba adalah...',
+          options: ['Congratulations!', 'I am sorry to hear that', 'See you later', 'Excuse me'],
+          answer: 0,
+          exp: '"Congratulations!" digunakan untuk mengucapkan selamat atas keberhasilan seseorang.'
+        },
+        {
+          q: 'Kalimat "I hope you will win the speech contest!" merupakan ungkapan...',
+          options: ['Hope (Harapan)', 'Apology (Permintaan maaf)', 'Prohibition (Larangan)', 'Warning (Peringatan)'],
+          answer: 0,
+          exp: 'Kata "hope" menyatakan harapan baik untuk orang lain di masa depan.'
+        },
+        {
+          q: 'Dalam bahasa Inggris, kata sambung "in order to" atau "so that" digunakan untuk menyatakan...',
+          options: ['Tujuan (Purpose)', 'Waktu lampau', 'Kepemilikan', 'Perbandingan'],
+          answer: 0,
+          exp: '"In order to" dan "so that" artinya "agar / supaya", digunakan untuk menyatakan tujuan.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: Dalam teks laporan percobaan, kita harus menulis fakta sesuai hasil pengamatan.',
+          options: ['Benar', 'Salah'],
+          answer: 0,
+          exp: 'Benar! Laporan percobaan bersifat ilmiah dan faktual, bukan karangan fiksi.'
+        },
+        {
+          q: 'Kata "selain itu" dan "oleh karena itu" dalam paragraf berfungsi sebagai...',
+          options: ['Konjungsi (kata hubung)', 'Kata benda', 'Kata sifat', 'Imbuhan'],
+          answer: 0,
+          exp: 'Konjungsi menghubungkan antarkalimat atau antarparagraf agar padu.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: "Get well soon!" adalah ungkapan untuk teman yang sedang sakit.',
+          options: ['Benar', 'Salah'],
+          answer: 0,
+          exp: 'Benar! "Get well soon!" berarti "Semoga lekas sembuh!".'
+        }
+      ]
+    },
+    social: {
+      label: 'UNIT 6 • IPS & PPKN KELAS 9 (SEM. 1)',
+      tagClass: 'tag-blue',
+      questions: [
+        {
+          q: 'Benua terluas di permukaan bumi yang juga menjadi tempat negara Indonesia berada adalah Benua...',
+          options: ['Asia', 'Eropa', 'Australia', 'Afrika'],
+          answer: 0,
+          exp: 'Benua Asia adalah benua terluas dan berpenduduk terbanyak di dunia.'
+        },
+        {
+          q: 'Benua yang dijuluki "Benua Biru" karena sebagian besar penduduknya bermata biru adalah...',
+          options: ['Eropa', 'Amerika', 'Afrika', 'Antartika'],
+          answer: 0,
+          exp: 'Benua Eropa sering dijuluki Benua Biru.'
+        },
+        {
+          q: 'Proses mendunianya interaksi antarnegara akibat kemajuan teknologi informasi dan transportasi disebut...',
+          options: ['Globalisasi', 'Urbanisasi', 'Reboisasi', 'Transmigrasi'],
+          answer: 0,
+          exp: 'Globalisasi membuat batas informasi dan budaya antarnegara terasa semakin dekat.'
+        },
+        {
+          q: 'Sikap yang tepat dalam menghadapi arus globalisasi bagi pelajar Indonesia adalah...',
+          options: [
+            'Menyaring budaya asing sesuai nilai Pancasila',
+            'Meniru semua budaya luar tanpa seleksi',
+            'Menolak semua teknologi modern',
+            'Melupakan budaya daerah sendiri'
+          ],
+          answer: 0,
+          exp: 'Kita harus selektif mengambil hal positif dan tetap berpegang pada jati diri Pancasila.'
+        },
+        {
+          q: 'Pancasila sebagai dasar negara tercantum secara resmi dalam Pembukaan UUD 1945 alinea ke...',
+          options: ['Keempat', 'Pertama', 'Kedua', 'Ketiga'],
+          answer: 0,
+          exp: 'Rumusan sila-sila Pancasila terdapat pada alinea keempat Pembukaan UUD NRI Tahun 1945.'
+        },
+        {
+          q: 'Contoh perwujudan nilai sila ke-3 Pancasila (Persatuan Indonesia) di sekolah adalah...',
+          options: [
+            'Bekerja sama dalam kerja bakti tanpa membeda-bedakan teman',
+            'Mencontek saat ujian',
+            'Memilih-milih teman berdasarkan kekayaan',
+            'Datang terlambat ke upacara'
+          ],
+          answer: 0,
+          exp: 'Gotong royong dan menghargai keragaman teman memperkuat persatuan.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: Negara Mesir dan Nigeria terletak di Benua Afrika.',
+          options: ['Benar', 'Salah'],
+          answer: 0,
+          exp: 'Benar! Keduanya merupakan negara besar di Benua Afrika.'
+        },
+        {
+          type: 'boolean',
+          q: 'Benar atau Salah: Salah satu dampak positif globalisasi adalah kemudahan mengakses sumber belajar dari seluruh dunia.',
+          options: ['Benar', 'Salah'],
+          answer: 0,
+          exp: 'Benar! Internet memudahkan pelajar mencari materi edukasi secara global.'
         }
       ]
     }
@@ -161,7 +404,7 @@
     xp: 0,
     sessions: [],
     unlockedIds: [],
-    bestQuizScores: { ict: null, research: null, ipa: null }
+    bestQuizScores: { mixed: null, ict: null, research: null, ipa: null, math: null, lang: null, social: null }
   };
 
   let state = loadState();
@@ -177,6 +420,7 @@
 
   // Quiz runtime state
   let activeQuizKey = null;
+  let activeQuizQuestions = [];
   let quizIndex = 0;
   let quizSelected = null;
   let quizChecked = false;
@@ -435,10 +679,36 @@
   /* ------------------------------------------------------------------------
      Latihan Soal (Duolingo-Style Quiz Runner)
      ------------------------------------------------------------------------ */
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function prepareQuestion(rawItem, subjectLabel, subjectTagClass) {
+    if (rawItem.type === 'boolean') {
+      return { ...rawItem, subjectLabel, subjectTagClass };
+    }
+    const indexed = rawItem.options.map((text, i) => ({ text, isAnswer: i === rawItem.answer }));
+    const shuffled = shuffleArray(indexed);
+    return {
+      ...rawItem,
+      options: shuffled.map((o) => o.text),
+      answer: shuffled.findIndex((o) => o.isAnswer),
+      subjectLabel,
+      subjectTagClass
+    };
+  }
+
   function renderQuizScores() {
-    ['ict', 'research', 'ipa'].forEach((k) => {
+    ['mixed', 'ict', 'research', 'ipa', 'math', 'lang', 'social'].forEach((k) => {
+      const el = $(`score-${k}`);
+      if (!el) return;
       const best = state.bestQuizScores[k];
-      $(`score-${k}`).textContent = best !== null ? `Skor terbaik: ${best}/5` : 'Skor terbaik: -';
+      el.textContent = best !== null ? `Skor terbaik: ${best}/5` : 'Skor terbaik: -';
     });
   }
 
@@ -448,6 +718,18 @@
 
   function startQuiz(key) {
     activeQuizKey = key;
+    if (key === 'mixed') {
+      const pool = Object.values(QUIZ_BANK).flatMap((unit) =>
+        unit.questions.map((q) => prepareQuestion(q, unit.label, unit.tagClass))
+      );
+      activeQuizQuestions = shuffleArray(pool).slice(0, 5);
+    } else {
+      const unit = QUIZ_BANK[key];
+      activeQuizQuestions = shuffleArray(unit.questions)
+        .slice(0, 5)
+        .map((q) => prepareQuestion(q, unit.label, unit.tagClass));
+    }
+
     quizIndex = 0;
     quizSelected = null;
     quizChecked = false;
@@ -462,19 +744,20 @@
   }
 
   function renderQuizQuestion() {
-    const unit = QUIZ_BANK[activeQuizKey];
-    const item = unit.questions[quizIndex];
+    const item = activeQuizQuestions[quizIndex];
+    const total = activeQuizQuestions.length;
 
-    $('quizProgressFill').style.width = `${Math.round((quizIndex / unit.questions.length) * 100)}%`;
+    $('quizProgressFill').style.width = `${Math.round((quizIndex / total) * 100)}%`;
     $('quizHearts').textContent = '❤️'.repeat(Math.max(0, quizHearts)) + '🖤'.repeat(Math.max(0, 3 - quizHearts));
 
     const tag = $('quizSubjectTag');
-    tag.textContent = `${unit.label} • SOAL ${quizIndex + 1}/${unit.questions.length}`;
-    tag.className = `card-tag ${unit.tagClass}`;
+    tag.textContent = `${item.subjectLabel} • SOAL ${quizIndex + 1}/${total}`;
+    tag.className = `card-tag ${item.subjectTagClass}`;
     $('quizQuestionText').textContent = item.q;
 
     const optsEl = $('quizOptions');
     optsEl.innerHTML = '';
+    optsEl.classList.toggle('boolean-grid', item.type === 'boolean');
     quizSelected = null;
     quizChecked = false;
 
@@ -482,7 +765,10 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quiz-option';
-      btn.innerHTML = `<span class="opt-key">${idx + 1}</span><span>${optText}</span>`;
+      btn.innerHTML =
+        item.type === 'boolean'
+          ? `<span>${idx === 0 ? '✅ ' : '❌ '}${optText}</span>`
+          : `<span class="opt-key">${idx + 1}</span><span>${optText}</span>`;
       btn.addEventListener('click', () => {
         if (quizChecked) return;
         quizSelected = idx;
@@ -500,8 +786,8 @@
   }
 
   $('quizActionBtn').addEventListener('click', () => {
-    const unit = QUIZ_BANK[activeQuizKey];
-    const item = unit.questions[quizIndex];
+    const item = activeQuizQuestions[quizIndex];
+    const total = activeQuizQuestions.length;
 
     if (!quizChecked) {
       quizChecked = true;
@@ -533,10 +819,10 @@
       }
       $('feedbackExp').textContent = item.exp;
       $('quizActionBtn').textContent =
-        quizIndex + 1 >= unit.questions.length || quizHearts === 0 ? 'LIHAT HASIL' : 'LANJUT';
+        quizIndex + 1 >= total || quizHearts === 0 ? 'LIHAT HASIL' : 'LANJUT';
     } else {
       quizIndex += 1;
-      if (quizIndex >= unit.questions.length || quizHearts === 0) {
+      if (quizIndex >= total || quizHearts === 0) {
         finishQuiz();
       } else {
         renderQuizQuestion();

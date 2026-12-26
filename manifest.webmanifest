@@ -1,0 +1,25 @@
+{
+  "name": "Study Timer — Belajar Bareng Hamu",
+  "short_name": "Study Timer",
+  "description": "Aplikasi Pomodoro Timer dan Latihan Soal ala Duolingo bersama Hamu yang dapat digunakan secara offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F4FF",
+  "theme_color": "#7C5CFF",
+  "icons": [
+    {
+      "src": "assets/hamu-idle.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/hamu-go.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -546,7 +546,7 @@
       const nextPose = !isStudy ? 'break' : isRunning ? 'go' : 'idle';
       if (timerHamu.dataset.pose !== nextPose) {
         timerHamu.dataset.pose = nextPose;
-        timerHamu.src = `assets/hamu-${nextPose}.png?v=6`;
+        timerHamu.src = `assets/hamu-${nextPose}.png`;
       }
       timerHamu.classList.toggle('hamu-running', isRunning);
       timerHamu.classList.toggle('is-go', nextPose === 'go');
@@ -1076,6 +1076,23 @@
     renderProgress();
     updateTimerUI();
     showToast('🗑️', 'Statistik telah di-reset.');
+  });
+
+  // Offline PWA Support (Service Worker)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Ignore registration errors in unsupported contexts (e.g. file://)
+      });
+    });
+  }
+
+  window.addEventListener('offline', () => {
+    showToast('📡', 'Mode Offline aktif — Timer & Latihan tetap berjalan!');
+  });
+
+  window.addEventListener('online', () => {
+    showToast('🌐', 'Kembali terhubung ke internet.');
   });
 
   // Boot

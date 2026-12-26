@@ -127,8 +127,8 @@ body {
 }
 
 .brand-hamu-img {
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
   display: block;
 }
@@ -276,24 +276,24 @@ body {
 }
 
 .mascot-avatar {
-  width: 66px;
-  height: 66px;
+  width: 56px;
+  height: 56px;
   border-radius: 18px;
   background: var(--primary-soft);
   border: 2px solid var(--primary-light);
   display: grid;
   place-items: center;
-  padding: 5px;
+  padding: 4px;
   overflow: visible;
   flex-shrink: 0;
 }
 
 .hamu-img {
-  width: 54px;
-  height: 54px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.1));
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.1));
 }
 
 .summary-hamu-wrap {
@@ -303,8 +303,8 @@ body {
 }
 
 .summary-hamu-img {
-  width: 96px;
-  height: 96px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
 }
 

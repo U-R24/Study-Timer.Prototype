@@ -542,17 +542,14 @@
     startPauseBtn.classList.toggle('paused-mode', isRunning);
 
     const timerHamu = $('timerHamuImg');
-    const mascotBox = $('timerMascotBox');
     if (timerHamu) {
       const nextPose = !isStudy ? 'break' : isRunning ? 'go' : 'idle';
       if (timerHamu.dataset.pose !== nextPose) {
         timerHamu.dataset.pose = nextPose;
-        timerHamu.src = `assets/hamu-${nextPose}.png?v=5`;
+        timerHamu.src = `assets/hamu-${nextPose}.png?v=6`;
       }
       timerHamu.classList.toggle('hamu-running', isRunning);
-    }
-    if (mascotBox) {
-      mascotBox.classList.toggle('is-sweating', isStudy && isRunning);
+      timerHamu.classList.toggle('is-go', nextPose === 'go');
     }
 
     const todayKey = getTodayISO();

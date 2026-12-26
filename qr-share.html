@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code — Study Timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #F6F4FF;
+      color: #2B244D;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .poster {
+      background: #FFFFFF;
+      border: 3px solid #E2DCF5;
+      border-bottom: 6px solid #CFC7EA;
+      border-radius: 28px;
+      padding: 28px 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #EFEAFF;
+      color: #5B3DF5;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 26px; font-weight: 900; margin-bottom: 4px; }
+    p { font-size: 14px; font-weight: 700; color: #766E96; margin-bottom: 18px; }
+    .qr-box {
+      background: #FFFFFF;
+      border: 3px solid #7C5CFF;
+      border-radius: 22px;
+      padding: 14px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .qr-box img { width: 220px; height: 220px; display: block; }
+    .url {
+      font-size: 12px;
+      font-weight: 800;
+      color: #5B3DF5;
+      background: #F6F4FF;
+      padding: 8px 12px;
+      border-radius: 12px;
+      word-break: break-all;
+      margin-bottom: 16px;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 16px;
+      background: #58CC02;
+      border-bottom: 5px solid #46A302;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #fff; }
+      .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <div class="badge">🐹 BELAJAR BARENG HAMU</div>
+    <h1>Study Timer</h1>
+    <p>Scan QR Code di bawah untuk langsung menggunakan aplikasi!</p>
+    <div class="qr-box">
+      <img src="qr-study-timer.png" alt="QR Code Study Timer" />
+    </div>
+    <div class="url">https://u-r24.github.io/Study-Timer.Prototype/</div>
+    <button class="btn" onclick="window.print()">🖨️ Cetak / Simpan Poster QR</button>
+  </main>
+</body>
+</html>

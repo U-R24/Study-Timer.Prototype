@@ -126,6 +126,13 @@ body {
   line-height: 1;
 }
 
+.brand-hamu-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
 .brand-name {
   font-size: 18px;
   font-weight: 900;
@@ -269,15 +276,59 @@ body {
 }
 
 .mascot-avatar {
-  width: 56px;
-  height: 56px;
+  width: 66px;
+  height: 66px;
   border-radius: 18px;
   background: var(--primary-soft);
   border: 2px solid var(--primary-light);
   display: grid;
   place-items: center;
-  font-size: 32px;
+  padding: 5px;
+  overflow: visible;
   flex-shrink: 0;
+}
+
+.hamu-img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.1));
+}
+
+.summary-hamu-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.summary-hamu-img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+@keyframes hamuHop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  45% { transform: translateY(-6px) scale(0.98, 1.03); }
+  55% { transform: translateY(-6px) scale(0.98, 1.03); }
+  85% { transform: translateY(0) scale(1.03, 0.96); }
+}
+
+@keyframes hamuBigJump {
+  0% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(-16px) scale(0.95, 1.08); }
+  60% { transform: translateY(0) scale(1.08, 0.92); }
+  80% { transform: translateY(-6px) scale(0.98, 1.03); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+.hamu-hop {
+  animation: hamuHop 2.4s ease-in-out infinite;
+}
+
+.hamu-jump-now {
+  animation: hamuBigJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
 .mascot-bubble {

@@ -475,6 +475,13 @@
     applyAppearance();
   });
 
+  function triggerHamuJump(el) {
+    if (!el) return;
+    el.classList.remove('hamu-jump-now');
+    void el.offsetWidth;
+    el.classList.add('hamu-jump-now');
+  }
+
   /* ------------------------------------------------------------------------
      Navigation
      ------------------------------------------------------------------------ */
@@ -484,7 +491,11 @@
       document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === target));
       document.querySelectorAll('.nav-item').forEach((n) => n.classList.toggle('active', n === btn));
       if (target === 'screenProgress') renderProgress();
-      if (target === 'screenQuiz') renderQuizScores();
+      if (target === 'screenQuiz') {
+        renderQuizScores();
+        triggerHamuJump($('quizHamuImg'));
+      }
+      if (target === 'screenTimer') triggerHamuJump($('timerHamuImg'));
     });
   });
 
@@ -528,6 +539,13 @@
     startPauseLabel.textContent = isRunning ? 'JEDA' : 'MULAI';
     startPauseBtn.classList.toggle('paused-mode', isRunning);
 
+    const timerHamu = $('timerHamuImg');
+    if (timerHamu) {
+      if (!isStudy) timerHamu.src = 'assets/hamu-break.png';
+      else if (isRunning) timerHamu.src = 'assets/hamu-go.png';
+      else timerHamu.src = 'assets/hamu-idle.png';
+    }
+
     const todayKey = getTodayISO();
     $('todaySessionsCount').textContent = String(state.sessions.filter((s) => s.date === todayKey).length);
     $('autoSwitchState').textContent = state.settings.autoSwitch ? 'ON' : 'OFF';
@@ -542,6 +560,7 @@
     tipIndex = (tipIndex + 1) % HAMU_TIPS.length;
     $('mascotMessage').textContent = HAMU_TIPS[tipIndex];
     updateTimerUI();
+    triggerHamuJump($('timerHamuImg'));
   }
 
   function pauseTimer() {
@@ -838,6 +857,11 @@
     }
     $('quizRunnerView').classList.add('hidden');
     $('quizSummaryView').classList.remove('hidden');
+    const sumImg = $('summaryHamuImg');
+    if (sumImg) {
+      sumImg.src = quizCorrectCount >= 3 ? 'assets/hamu-seed.png' : 'assets/hamu-book.png';
+      triggerHamuJump(sumImg);
+    }
     $('summaryTitle').textContent = quizHearts === 0 ? 'Nyawa Habis! Coba Lagi Yuk' : 'Latihan Selesai!';
     $('summarySub').textContent =
       quizCorrectCount >= 4 ? 'Hamu kagum! Pemahamanmu luar biasa!' : 'Bagus! Terus berlatih biar makin jago!';

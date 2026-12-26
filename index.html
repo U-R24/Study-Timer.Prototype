@@ -14,7 +14,7 @@
     <!-- Duolingo-Style Top Bar -->
     <header class="duo-topbar">
       <div class="brand-badge">
-        <span class="brand-mascot" aria-hidden="true">🐹</span>
+        <img class="brand-hamu-img" src="assets/hamu-idle.png" alt="Hamu" />
         <span class="brand-name">Study Timer</span>
       </div>
 
@@ -57,7 +57,9 @@
 
         <!-- Hamu Mascot Coach -->
         <div class="mascot-card">
-          <div class="mascot-avatar" aria-hidden="true">🐹</div>
+          <div class="mascot-avatar">
+            <img class="hamu-img hamu-hop" id="timerHamuImg" src="assets/hamu-idle.png" alt="Hamu Maskot" />
+          </div>
           <div class="mascot-bubble">
             <div class="mascot-name">Hamu • Level <span id="userLevel">1</span></div>
             <p id="mascotMessage">Hai! Aku Hamu. Ayo fokus 25 menit bareng aku biar XP kamu makin tinggi!</p>
@@ -118,9 +120,11 @@
           </div>
 
           <div class="mascot-card compact">
-            <div class="mascot-avatar" aria-hidden="true">🐹</div>
+            <div class="mascot-avatar">
+              <img class="hamu-img hamu-hop" id="quizHamuImg" src="assets/hamu-book.png" alt="Hamu Kutu Buku" />
+            </div>
             <div class="mascot-bubble">
-              <div class="mascot-name">Misi Harian Hamu</div>
+              <div class="mascot-name">Hamu Kutu Buku</div>
               <p>Jawab soal dengan teliti! Setiap jawaban benar memberimu <strong>+10 XP</strong>.</p>
             </div>
           </div>
@@ -267,7 +271,9 @@
         <!-- View C: Quiz Summary -->
         <div id="quizSummaryView" class="hidden">
           <div class="duo-card summary-card">
-            <div class="summary-hamu" aria-hidden="true">🐹🎉</div>
+            <div class="summary-hamu-wrap">
+              <img class="summary-hamu-img hamu-hop" id="summaryHamuImg" src="assets/hamu-seed.png" alt="Hamu Merayakan" />
+            </div>
             <h2 id="summaryTitle">Latihan Selesai!</h2>
             <p id="summarySub">Hamu bangga sama fokusmu hari ini!</p>
             <div class="summary-stats">

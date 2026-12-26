@@ -477,9 +477,11 @@
 
   function triggerHamuJump(el) {
     if (!el) return;
+    clearTimeout(el._jumpTimer);
     el.classList.remove('hamu-jump-now');
     void el.offsetWidth;
     el.classList.add('hamu-jump-now');
+    el._jumpTimer = setTimeout(() => el.classList.remove('hamu-jump-now'), 560);
   }
 
   /* ------------------------------------------------------------------------
@@ -541,9 +543,12 @@
 
     const timerHamu = $('timerHamuImg');
     if (timerHamu) {
-      if (!isStudy) timerHamu.src = 'assets/hamu-break.png';
-      else if (isRunning) timerHamu.src = 'assets/hamu-go.png';
-      else timerHamu.src = 'assets/hamu-idle.png';
+      const nextPose = !isStudy ? 'break' : isRunning ? 'go' : 'idle';
+      if (timerHamu.dataset.pose !== nextPose) {
+        timerHamu.dataset.pose = nextPose;
+        timerHamu.src = `assets/hamu-${nextPose}.png`;
+      }
+      timerHamu.classList.toggle('hamu-running', isRunning);
     }
 
     const todayKey = getTodayISO();

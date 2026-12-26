@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Study Timer — Offline Service Worker (PWA)
+   Study Timer — Offline-First Service Worker (PWA)
    ========================================================================== */
 
-const CACHE_NAME = 'study-timer-offline-v7';
+const CACHE_NAME = 'study-timer-offline-v8';
 
 const CORE_ASSETS = [
   './',
@@ -43,8 +43,29 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Navigation requests (opening the link directly, even offline)
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      caches.match('./index.html', { ignoreSearch: true }).then((cachedPage) => {
+        const networkFetch = fetch(event.request)
+          .then((res) => {
+            if (res && res.status === 200) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+            }
+            return res;
+          })
+          .catch(() => cachedPage);
+
+        return cachedPage || networkFetch;
+      })
+    );
+    return;
+  }
+
+  // Static assets: Cache-First with network fallback
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: false }).then((cached) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
 
       return fetch(event.request)
@@ -55,12 +76,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => {
-          if (event.request.mode === 'navigate') {
-            return caches.match('./index.html');
-          }
-          return caches.match(event.request, { ignoreSearch: true });
-        });
+        .catch(() => caches.match('./index.html'));
     })
   );
 });
